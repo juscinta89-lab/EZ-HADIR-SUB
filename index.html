@@ -110,6 +110,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
   display:flex;flex-direction:column;overflow:hidden;
   position:relative
 }
+/* iOS: rangka diikat pada keempat-empat tepi skrin */
+html.ios .app{position:fixed;top:0;right:0;bottom:0;left:0;height:auto;max-height:none}
 .tetap{position:relative;z-index:2}
 .tetap{flex:none;background:var(--kertas);flex-shrink:0}
 .skrol{
@@ -1131,7 +1133,7 @@ let kelasKini='', absen=new Set(), ADMIN=false, tapis='';
 let SEKOLAH=null, PERANAN='guru', LUPUT=false;
 let diubah=false;            // guru sudah menanda sesuatu sejak kelas/tarikh dimuat
 let rekodKini=null;          // rekod yang sudah dihantar untuk kelas + tarikh ini
-const VERSI_APP='v2.0';
+const VERSI_APP='v2.0.1';
 const teksTarikh=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const paparTarikh=v=>{ const d=new Date(v+'T00:00:00'); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`; };
 const kunciIngat=()=>'ez_kelas_'+(SEKOLAH?.id||'');
@@ -1576,6 +1578,17 @@ semakTalian();
 
 /* ── ukur tinggi skrin sebenar ───────────────────────────────── */
 (function ukurTinggi(){
+  /* iPhone/iPad: apabila dibuka dari skrin utama, iOS sering melaporkan
+     tinggi yang terlalu pendek (kurang setinggi bar status), menyebabkan
+     ruang kosong di bawah. Pada iOS kita biarkan CSS (body tetap penuh
+     skrin) menentukan tinggi. Ukuran JavaScript hanya untuk Android. */
+  const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+            (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(iOS){
+    document.documentElement.classList.add('ios');
+    document.documentElement.style.removeProperty('--app-h');
+    return;
+  }
   const set=()=>{
     const h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
     document.documentElement.style.setProperty('--app-h', Math.round(h)+'px');
