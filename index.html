@@ -1145,7 +1145,7 @@ let SEKOLAH=null, PERANAN='guru', LUPUT=false;
 let NAMA_GURU='';
 let diubah=false;            // guru sudah menanda sesuatu sejak kelas/tarikh dimuat
 let rekodKini=null;          // rekod yang sudah dihantar untuk kelas + tarikh ini
-const VERSI_APP='v2.0.2';
+const VERSI_APP='v2.0.3';
 const teksTarikh=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const paparTarikh=v=>{ const d=new Date(v+'T00:00:00'); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`; };
 const kunciIngat=()=>'ez_kelas_'+(SEKOLAH?.id||'');
@@ -1482,22 +1482,22 @@ function buildMsg(gaya='teks'){
   const tak=k.list.filter((_,i)=>absen.has(i));
   const B=t=>tebal(t,gaya), N=t=>biasa(t,gaya);
   const b=[];
-  b.push('📋 '+B('LAPORAN KEHADIRAN MURID'));
-  if(SEKOLAH?.nama) b.push('🏫 '+N(SEKOLAH.nama.toUpperCase()));
+  b.push(B('LAPORAN KEHADIRAN MURID'));
+  if(SEKOLAH?.nama) b.push(N(SEKOLAH.nama.toUpperCase()));
   b.push(GARIS);
-  b.push('📚 Kelas : '+B(kelasKini));
-  b.push('📅 Tarikh : '+N(hari+', '+tarikh));
+  b.push('Kelas : '+B(kelasKini));
+  b.push('Tarikh : '+N(hari+', '+tarikh));
   b.push(GARIS);
-  b.push('✅ Hadir : '+B(k.hadir+'/'+k.jumlah)+N(' ('+peratus+'%)'));
-  b.push('👦 Lelaki : '+N(k.lh+'/'+k.lj));
-  b.push('👧 Perempuan : '+N(k.ph+'/'+k.pj));
-  b.push('❌ Tidak hadir : '+B(String(k.tak))+N(' orang'));
+  b.push('Hadir : '+B(k.hadir+'/'+k.jumlah)+N(' ('+peratus+'%)'));
+  b.push('Lelaki : '+N(k.lh+'/'+k.lj));
+  b.push('Perempuan : '+N(k.ph+'/'+k.pj));
+  b.push('Tidak hadir : '+B(String(k.tak))+N(' orang'));
   b.push(GARIS);
   if(tak.length){
     b.push(B('MURID TIDAK HADIR'));
     tak.forEach((m,i)=>b.push(N((i+1)+'. '+m.n+' ('+m.j+')')));
   } else {
-    b.push('🎉 '+B('Semua murid hadir hari ini.'));
+    b.push(B('Semua murid hadir.'));
   }
   const t=new Date();
   const masa=(t.getHours()%12||12)+':'+pad(t.getMinutes())+' '+(t.getHours()<12?'pagi':t.getHours()<14?'tengah hari':t.getHours()<19?'petang':'malam');
@@ -2125,18 +2125,17 @@ window.EZ.lukisLaporan=function(d){
 window.EZ.ringkasanTeks=function(d,tajuk){
   const pk=v=>(v.jumlah?(v.hadir/v.jumlah*100).toFixed(1):'0.0')+'%';
   const b=[];
-  b.push('📊 RINGKASAN KEHADIRAN');
-  if(SEKOLAH?.nama) b.push('🏫 '+SEKOLAH.nama.toUpperCase());
-  b.push('🗓 '+tajuk);
+  b.push('RINGKASAN KEHADIRAN');
+  if(SEKOLAH?.nama) b.push(SEKOLAH.nama.toUpperCase());
+  b.push(tajuk);
   b.push(GARIS);
-  b.push('✅ Peratus kehadiran : '+pk(d));
-  b.push('📅 Hari direkod : '+d.bilHari);
-  b.push('❌ Jumlah ketidakhadiran : '+(d.jumlah-d.hadir));
+  b.push('Peratus kehadiran : '+pk(d));
+  b.push('Hari direkod : '+d.bilHari);
+  b.push('Jumlah ketidakhadiran : '+(d.jumlah-d.hadir));
   b.push(GARIS);
   b.push('MENGIKUT KELAS');
   d.kelas.forEach(k=>{
-    const p=k.jumlah?k.hadir/k.jumlah*100:0;
-    b.push((p>=95?'🟢':p>=90?'🟡':'🔴')+' '+k.nama+' — '+pk(k));
+    b.push(k.nama+' — '+pk(k));
   });
   if(d.murid.length){
     b.push(GARIS);
