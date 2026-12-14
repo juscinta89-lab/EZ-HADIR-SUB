@@ -10,7 +10,7 @@
 
    Naikkan VERSI setiap kali fail app dikemas kini.
    ══════════════════════════════════════════════════════════════ */
-const VERSI = 'ezhadir-v32';
+const VERSI = 'ezhadir-v33';
 
 /* ── bahagian notifikasi ────────────────────────────────────── */
 /* Dibungkus dalam try/catch: jika rangkaian menyekat gstatic.com,
