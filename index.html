@@ -451,6 +451,187 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
   padding:9px 14px;text-align:center;line-height:1.4
 }
 .banner[hidden]{display:none}
+
+/* ══════════════════════════════════════════════════════════════
+   UI v2 — lebih mesra pengguna
+   ══════════════════════════════════════════════════════════════ */
+.banner.talian{background:#7D5A12}
+.top .ico{width:40px;height:40px}
+
+/* label kecil atas medan */
+.medan{min-width:0}
+.medan.lebar{flex:1}
+.lbl{
+  display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 5px 2px
+}
+.pick{margin-bottom:10px}
+.pick select{font-size:16px}
+
+/* amaran tarikh */
+.nota-tarikh{
+  display:flex;align-items:center;gap:8px;margin:-2px 0 10px;padding:8px 10px;border-radius:11px;
+  background:#FFF6E3;border:1px solid #F2DDAE;color:#7D5A12;font-size:12.5px;font-weight:600;line-height:1.35
+}
+.nota-tarikh[hidden]{display:none}
+.nota-tarikh span{flex:1}
+.nota-tarikh button{
+  flex:none;border:0;background:#7D5A12;color:#fff;border-radius:9px;padding:7px 10px;
+  font-size:12px;font-weight:700
+}
+:root[data-tema="gelap"] .nota-tarikh{background:#33280F;border-color:#4E3D16;color:#F0CF86}
+:root[data-tema="gelap"] .nota-tarikh button{background:#F0CF86;color:#33280F}
+@media (prefers-color-scheme: dark){
+  :root:not([data-tema="cerah"]) .nota-tarikh{background:#33280F;border-color:#4E3D16;color:#F0CF86}
+  :root:not([data-tema="cerah"]) .nota-tarikh button{background:#F0CF86;color:#33280F}
+}
+
+/* status sudah dihantar */
+.status-hantar{
+  display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:11px;
+  background:var(--hadir-l);color:var(--hadir);font-size:12.5px;font-weight:600;line-height:1.35
+}
+.status-hantar[hidden]{display:none}
+.status-hantar svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* panduan pertama kali */
+.panduan{
+  display:flex;gap:11px;align-items:flex-start;margin:2px 0 10px;padding:12px;border-radius:var(--r);
+  background:color-mix(in srgb,var(--biru) 10%,var(--kad));border:1px solid color-mix(in srgb,var(--biru) 28%,transparent)
+}
+.panduan[hidden]{display:none}
+.panduan .ikon{
+  width:34px;height:34px;flex:none;border-radius:10px;background:var(--biru);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:16px
+}
+.panduan div{flex:1;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.panduan b{color:var(--ink)}
+.panduan button{
+  flex:none;border:0;background:var(--biru);color:#fff;border-radius:10px;padding:8px 12px;
+  font-weight:700;font-size:12.5px;align-self:center
+}
+
+/* butang Semua hadir */
+.tools button{display:flex;align-items:center;gap:6px}
+.tools button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tools button[disabled]{opacity:.45}
+
+/* baris murid: status hadir jelas */
+.pupil{cursor:pointer}
+.nm small{display:none;font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-top:2px}
+.pupil .st{background:var(--hadir-l);border-color:transparent;color:var(--hadir)}
+.pupil .st svg{width:15px;height:15px}
+.pupil.absent .nm{text-decoration:none;font-weight:600}
+.pupil.absent .nm small{display:block;color:var(--absen)}
+.pupil.absent .st{background:var(--absen);border-color:var(--absen);color:#fff;transform:scale(1.06)}
+.pupil:focus-visible{outline-offset:-3px}
+
+/* bar bawah: satu butang utama */
+.hantar{height:58px;gap:12px;padding:0 18px;justify-content:flex-start}
+.hantar .teks{flex:1;text-align:left;min-width:0;line-height:1.15}
+.hantar .teks b{display:block;font-size:16px}
+.hantar .teks small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hantar .anak{width:22px;height:22px;opacity:.9}
+.hantar.sudah{background:var(--hadir);box-shadow:0 3px 0 color-mix(in srgb,var(--hadir) 70%,#000)}
+
+/* helaian: animasi + keutamaan */
+.sheet{display:flex;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.sheet.open{visibility:visible;opacity:1}
+.sheet-in{transform:translateY(30px);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.sheet.open .sheet-in{transform:none}
+#sheetDialog{z-index:120}
+
+/* semak & hantar */
+.semak-kepala{
+  background:var(--kertas);border:1px solid var(--garis);border-radius:14px;padding:12px 13px;margin-bottom:12px
+}
+.semak-kepala b{display:block;font-size:16px;line-height:1.25}
+.semak-kepala span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.angka4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.angka4 div{background:var(--kertas);border:1px solid var(--garis);border-radius:12px;padding:9px 6px;text-align:center}
+.angka4 b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.angka4 small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+.angka4 .merah{background:var(--absen-l);border-color:transparent}
+.angka4 .merah b,.angka4 .merah small{color:var(--absen)}
+.cip-senarai{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+.cip{
+  display:inline-flex;align-items:center;gap:7px;border:0;border-radius:99px;padding:8px 12px;
+  background:var(--absen-l);color:var(--absen);font-weight:600;font-size:13px;text-align:left
+}
+.cip i{font-style:normal;font-size:15px;line-height:1;opacity:.7}
+.semua-hadir{
+  display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;
+  background:var(--hadir-l);color:var(--hadir);font-weight:700;font-size:13.5px
+}
+.pratonton{margin-top:12px}
+.pratonton summary{
+  list-style:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--biru);padding:8px 2px
+}
+.pratonton summary::-webkit-details-marker{display:none}
+.pratonton[open] summary{margin-bottom:6px}
+.utama.hijau{background:var(--hadir)}
+.utama svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
+.duo button.aktif{border-color:var(--biru);color:var(--biru)}
+
+/* menu berkumpulan */
+.menu-kump{
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  margin:16px 2px 8px
+}
+.menu-kump[hidden]{display:none}
+.menu-item{margin-bottom:7px;min-height:52px}
+.versi{text-align:center;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);margin:14px 0 0}
+
+/* dialog dalam app */
+.dlg-teks{font-size:14.5px;line-height:1.55;color:var(--ink-2);margin:0 0 14px;white-space:pre-line}
+.dlg-pre{
+  margin:0 0 14px;background:var(--kertas);border:1px solid var(--garis);border-radius:12px;padding:11px 12px;
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;
+  max-height:46dvh;overflow:auto;color:var(--ink)
+}
+.dlg-pre[hidden],.dlg-teks[hidden],.dlg-input[hidden]{display:none}
+.dlg-input{margin-bottom:4px}
+.dlg-input input{width:100%}
+.dlg-butang{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.dlg-butang.grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.dlg-butang button{
+  min-height:50px;border:1.5px solid var(--garis);background:var(--kertas);color:var(--ink);
+  border-radius:13px;font-weight:600;font-size:14.5px;padding:8px 14px;text-align:left;
+  display:flex;flex-direction:column;justify-content:center
+}
+.dlg-butang.grid button{text-align:center;align-items:center;padding:8px 4px}
+.dlg-butang button small{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.dlg-butang button.utama{background:var(--biru);border-color:var(--biru);color:#fff;margin:0;text-align:center;align-items:center}
+.dlg-butang button.bahaya{background:#D14332;border-color:#D14332;color:#fff;text-align:center;align-items:center}
+.dlg-butang button.batal{background:transparent;color:var(--muted);text-align:center;align-items:center}
+
+/* toast dengan butang tindakan */
+.toast{display:flex;align-items:center;gap:12px;width:max-content;max-width:min(90vw,520px)}
+.toast.ada-aksi{pointer-events:auto;text-align:left}
+.toast button{
+  flex:none;border:0;background:rgba(255,255,255,.18);color:inherit;border-radius:9px;
+  padding:7px 11px;font-weight:700;font-size:13px
+}
+.toast button[hidden]{display:none}
+
+/* tetapan admin */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.medan-mata{position:relative}
+.medan-mata input{padding-right:52px}
+.medan-mata button{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:36px;border:0;
+  background:transparent;color:var(--muted);border-radius:9px;display:grid;place-items:center
+}
+.medan-mata svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bantuan{background:var(--kertas);border:1px solid var(--garis);border-radius:13px;padding:0 13px;margin-bottom:14px}
+.bantuan summary{list-style:none;cursor:pointer;font-weight:700;font-size:13.5px;padding:12px 0;color:var(--biru)}
+.bantuan summary::-webkit-details-marker{display:none}
+.bantuan ol{margin:0 0 12px;padding-left:20px;font-size:13px;line-height:1.6;color:var(--ink-2)}
+.bantuan ol li+li{margin-top:5px}
+.sebaris{display:flex;gap:8px;align-items:flex-end}
+.sebaris .field{flex:1;margin:0}
+.sebaris .kedua{width:auto;flex:none;padding:0 13px;margin:0;height:48px;font-size:13px}
+.sheet .tabs{position:sticky;top:-8px;z-index:3;box-shadow:0 0 0 6px var(--kad)}
 </style>
 </head>
 <body>
@@ -494,15 +675,26 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
     </header>
 
     <div class="banner" id="banner" hidden></div>
+    <div class="banner talian" id="bannerTalian" hidden>Tiada sambungan internet. Rekod akan disegerak apabila talian pulih.</div>
 
     <div class="papan">
       <div class="kad">
         <div class="pick">
-          <div class="sel">
-            <select id="kelas" aria-label="Pilih kelas"></select>
-            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          <div class="medan lebar">
+            <span class="lbl" id="lblKelas">Kelas</span>
+            <div class="sel">
+              <select id="kelas" aria-labelledby="lblKelas"></select>
+              <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
           </div>
-          <input type="date" id="tarikh" aria-label="Tarikh">
+          <div class="medan">
+            <span class="lbl" id="lblTarikh">Tarikh</span>
+            <input type="date" id="tarikh" aria-labelledby="lblTarikh">
+          </div>
+        </div>
+        <div class="nota-tarikh" id="notaTarikh" hidden>
+          <span id="notaTarikhTeks"></span>
+          <button id="btnHariIni" hidden>Guna hari ini</button>
         </div>
         <div class="meter">
           <div class="big"><b id="tHadir">00/00</b><small id="hariChip">hadir</small></div>
@@ -513,6 +705,10 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
           </div>
         </div>
         <div class="ticks" id="ticks" aria-hidden="true"></div>
+        <div class="status-hantar" id="statusHantar" role="status" hidden>
+          <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          <span id="statusHantarTeks"></span>
+        </div>
       </div>
     </div>
 
@@ -521,25 +717,32 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="cari" placeholder="Cari nama murid" enterkeyhint="search" autocomplete="off">
       </div>
-      <button id="btnReset">Semua hadir</button>
+      <button id="btnReset" title="Kosongkan semua tanda tidak hadir">
+        <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        Semua hadir
+      </button>
     </div>
   </div>
 
   <!-- ── hanya bahagian ini menatal ──────────────────────── -->
   <div class="skrol">
-    <div class="dlm"><div class="roll" id="roll"></div></div>
+    <div class="dlm">
+      <div class="panduan" id="panduan" hidden>
+        <span class="ikon">i</span>
+        <div><b>Cara guna:</b> semua murid dianggap <b>hadir</b>. Ketuk nama murid yang <b>tidak hadir</b> sahaja, kemudian tekan <b>Semak &amp; hantar</b>.</div>
+        <button id="btnFaham">Faham</button>
+      </div>
+      <div class="roll" id="roll"></div>
+    </div>
   </div>
 
   <!-- ── kekal di bawah ──────────────────────────────────── -->
   <div class="bar">
     <div class="bar-in">
-      <button class="sisi" id="btnPeek">
-        <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
-        Mesej
-      </button>
       <button class="hantar" id="btnSend">
         <svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.3c-.8.3-.8 1.4 0 1.7l6.4 2.3 2.3 6.4c.3.8 1.4.8 1.7 0z"/><path d="M21.5 3.5 9.2 14.3"/></svg>
-        Hantar ke Telegram
+        <span class="teks"><b id="labelHantar">Semak &amp; hantar</b><small id="ringkasHantar">—</small></span>
+        <svg class="anak" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
       </button>
     </div>
   </div>
@@ -559,14 +762,7 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
       <b id="skNama">—</b>
       <span id="skLangganan">—</span>
     </div>
-    <button class="menu-item" id="btnTukarSekolah" hidden>
-      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 21v-6h5v6"/></svg>
-      Tukar sekolah
-    </button>
-    <button class="menu-item" id="btnInstall" hidden>
-      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-      Pasang ke skrin utama
-    </button>
+    <p class="menu-kump">Kehadiran</p>
     <button class="menu-item" id="btnLaporan">
       <svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20v-7M12 20V6M17 20v-10"/></svg>
       Laporan &amp; analisis <i id="labelRekod"></i>
@@ -574,6 +770,34 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
     <button class="menu-item" id="btnPeringatan">
       <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7z"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
       Peringatan harian <i id="labelPeringatan">Tutup</i>
+    </button>
+
+    <p class="menu-kump" id="kumpUrus" hidden>Pentadbiran</p>
+    <button class="menu-item" id="btnSet" hidden>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4.5 12a7.5 7.5 0 0 1 .2-1.6L3 9l1.5-2.6 1.9.6A7.5 7.5 0 0 1 8.8 5.5L9 3.5h3l.2 2c.9.3 1.7.7 2.4 1.3l1.9-.6L18 9l-1.7 1.4a7.5 7.5 0 0 1 0 3.2L18 15l-1.5 2.6-1.9-.6c-.7.6-1.5 1-2.4 1.3l-.2 2H9l-.2-2a7.5 7.5 0 0 1-2.4-1.3l-1.9.6L3 15l1.7-1.4A7.5 7.5 0 0 1 4.5 12z"/></svg>
+      Tetapan admin <i>Telegram, murid, guru</i>
+    </button>
+    <button class="menu-item" id="btnTukarSekolah" hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 21v-6h5v6"/></svg>
+      Tukar sekolah
+    </button>
+    <button class="menu-item" id="btnPemilik" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9.5l6-4.5 6 4.5V20"/><path d="M10 20v-5h4v5"/></svg>
+      Panel pemilik <i>Semua sekolah</i>
+    </button>
+
+    <p class="menu-kump">Paparan &amp; bantuan</p>
+    <button class="menu-item" id="btnInstall" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      Pasang ke skrin utama
+    </button>
+    <button class="menu-item" id="btnTema2">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></svg>
+      Tema paparan <i id="labelTema">Ikut telefon</i>
+    </button>
+    <button class="menu-item" id="btnPanduan">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2h.01"/></svg>
+      Cara guna
     </button>
     <button class="menu-item" id="btnUjiNotif" hidden>
       <svg viewBox="0 0 24 24"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M19 12h2M18.4 5.6 17 7"/><circle cx="12" cy="14" r="5"/><path d="M12 12v2.5l1.5 1"/></svg>
@@ -583,22 +807,24 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
       <svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
       Diagnostik notifikasi
     </button>
-    <button class="menu-item" id="btnTema2">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></svg>
-      Tema paparan <i id="labelTema">Ikut telefon</i>
-    </button>
-    <button class="menu-item" id="btnSet" hidden>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4.5 12a7.5 7.5 0 0 1 .2-1.6L3 9l1.5-2.6 1.9.6A7.5 7.5 0 0 1 8.8 5.5L9 3.5h3l.2 2c.9.3 1.7.7 2.4 1.3l1.9-.6L18 9l-1.7 1.4a7.5 7.5 0 0 1 0 3.2L18 15l-1.5 2.6-1.9-.6c-.7.6-1.5 1-2.4 1.3l-.2 2H9l-.2-2a7.5 7.5 0 0 1-2.4-1.3l-1.9.6L3 15l1.7-1.4A7.5 7.5 0 0 1 4.5 12z"/></svg>
-      Tetapan admin
-    </button>
-    <button class="menu-item" id="btnPemilik" hidden>
-      <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9.5l6-4.5 6 4.5V20"/><path d="M10 20v-5h4v5"/></svg>
-      Panel pemilik <i>Semua sekolah</i>
-    </button>
-    <button class="menu-item bahaya" id="btnKeluar">
+
+    <button class="menu-item bahaya" id="btnKeluar" style="margin-top:16px">
       <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9"/></svg>
       Log keluar
     </button>
+    <p class="versi" id="labelVersi">EZ-HADIR</p>
+  </div>
+</div>
+
+<!-- ── dialog dalam app (ganti alert/confirm/prompt) ─────── -->
+<div class="sheet" id="sheetDialog" role="dialog" aria-modal="true" aria-labelledby="dlgTajuk">
+  <div class="sheet-in">
+    <div class="grip"></div>
+    <div class="sheet-top"><h2 id="dlgTajuk">—</h2><button class="tutup" data-tutup="sheetDialog" aria-label="Tutup">✕</button></div>
+    <p class="dlg-teks" id="dlgTeks"></p>
+    <pre class="dlg-pre" id="dlgPre" hidden></pre>
+    <div class="dlg-input field" id="dlgInputKotak" hidden><input id="dlgInput" type="text" autocomplete="off"></div>
+    <div class="dlg-butang" id="dlgButang"></div>
   </div>
 </div>
 
@@ -606,9 +832,26 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
 <div class="sheet" id="sheetMsg">
   <div class="sheet-in">
     <div class="grip"></div>
-    <div class="sheet-top"><h2>Mesej untuk Telegram</h2><button class="tutup" data-tutup="sheetMsg" aria-label="Tutup">✕</button></div>
-    <div class="bubble"><pre id="preview"></pre></div>
-    <div class="cap"><span id="stampTime">—</span><span>✓✓</span></div>
+    <div class="sheet-top"><h2>Semak sebelum hantar</h2><button class="tutup" data-tutup="sheetMsg" aria-label="Tutup">✕</button></div>
+    <div class="semak-kepala"><b id="semakKelas">—</b><span id="semakTarikh">—</span></div>
+    <div class="angka4">
+      <div><b id="sHadir">0</b><small>Hadir</small></div>
+      <div><b id="sL">0</b><small>Lelaki</small></div>
+      <div><b id="sP">0</b><small>Perempuan</small></div>
+      <div class="merah"><b id="sTak">0</b><small>Tak hadir</small></div>
+    </div>
+    <p class="tajuk-kecil">Murid tidak hadir</p>
+    <div id="senaraiTak"></div>
+    <p class="hint" id="hintTak" hidden>Ketuk nama untuk tanda semula sebagai hadir.</p>
+    <details class="pratonton">
+      <summary>Lihat mesej yang akan dihantar ›</summary>
+      <div class="bubble"><pre id="preview"></pre></div>
+      <div class="cap"><span id="stampTime">—</span><span>✓✓</span></div>
+    </details>
+    <p class="amaran" id="amaranHantar" hidden style="margin:12px 0 0"></p>
+    <button class="utama" id="btnHantarTg">
+      <svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.3c-.8.3-.8 1.4 0 1.7l6.4 2.3 2.3 6.4c.3.8 1.4.8 1.7 0z"/><path d="M21.5 3.5 9.2 14.3"/></svg><span id="labelHantarTg">Hantar ke Telegram</span>
+    </button>
     <div class="duo">
       <button id="btnCopy">
         <svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V6"/></svg>
@@ -628,10 +871,6 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
     <div class="grip"></div>
     <div class="sheet-top"><h2>Tetapan admin</h2><button class="tutup" data-tutup="sheet" aria-label="Tutup">✕</button></div>
 
-    <div class="amaran" id="amaranAdmin" hidden>
-      Senarai <b>CONFIG.ADMIN</b> masih kosong, jadi semua guru boleh ubah tetapan. Isi emel admin dalam <b>index.html</b>.
-    </div>
-
     <div class="tabs">
       <button class="tab on" data-pane="p1">Telegram</button>
       <button class="tab" data-pane="p2">Murid &amp; kelas</button>
@@ -639,14 +878,28 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
     </div>
 
     <div class="pane on" id="p1">
+      <details class="bantuan">
+        <summary>Cara sediakan bot Telegram (3 langkah) ›</summary>
+        <ol>
+          <li>Dalam Telegram, buka <b>@BotFather</b>, taip <b>/newbot</b> dan ikut arahan. Salin <b>token</b> yang diberi ke kotak di bawah.</li>
+          <li>Tambah bot itu ke <b>kumpulan Telegram sekolah</b>. Kemudian dalam kumpulan, taip <b>/start</b> dan hantar.</li>
+          <li>Tekan <b>Cari automatik</b> untuk isi Chat ID, kemudian <b>Simpan</b> dan <b>Semak sambungan</b>.</li>
+        </ol>
+      </details>
       <div class="field"><label for="token">Bot token</label>
-        <input type="password" id="token" placeholder="8123456789:AAH..." autocomplete="off"></div>
-      <div class="field"><label for="chat">Chat ID kumpulan sekolah</label>
-        <input type="text" id="chat" placeholder="-1001234567890" autocomplete="off"></div>
-      <label class="check"><input type="checkbox" id="mono"> Hantar dalam blok monospace</label>
-      <button class="utama" id="btnSimpanTg">Simpan ke Firebase</button>
+        <div class="medan-mata">
+          <input type="password" id="token" placeholder="8123456789:AAH..." autocomplete="off" spellcheck="false">
+          <button type="button" id="btnLihatToken" aria-label="Tunjuk token"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+        </div></div>
+      <div class="sebaris" style="margin-top:13px">
+        <div class="field"><label for="chat">Chat ID kumpulan sekolah</label>
+          <input type="text" id="chat" placeholder="-1001234567890" autocomplete="off" inputmode="numeric"></div>
+        <button class="kedua" id="btnCariChat">Cari automatik</button>
+      </div>
+      <label class="check"><input type="checkbox" id="mono"> Hantar dalam blok monospace (lajur lebih kemas)</label>
+      <button class="utama" id="btnSimpanTg">Simpan tetapan Telegram</button>
       <button class="kedua" id="btnTest">Semak sambungan</button>
-      <p class="hint">Token disimpan dalam Firestore, bukan dalam fail app.</p>
+      <p class="hint">Token disimpan dalam Firestore sekolah, bukan dalam fail app.</p>
 
       <p class="tajuk-kecil" style="margin-top:24px">Waktu peringatan</p>
       <div class="two">
@@ -678,7 +931,7 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
       </div>
       <label class="check"><input type="checkbox" id="peringatanAktif" checked> Hidupkan peringatan untuk sekolah ini</label>
       <button class="utama" id="btnSimpanJam">Simpan waktu peringatan</button>
-      <p class="hint">Waktu Malaysia, Isnin hingga Jumaat sahaja. Ingatan guru dihantar kepada semua guru; semakan admin menyenaraikan kelas yang belum lapor.</p>
+      <p class="hint">Waktu Malaysia, pada hari persekolahan yang dipilih sahaja. Ingatan guru dihantar kepada semua guru; semakan admin menyenaraikan kelas yang belum lapor.</p>
     </div>
 
     <div class="pane" id="p2">
@@ -686,8 +939,16 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
 #p2 .flexK{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #p2 .mini{background:var(--kertas);border:1px solid var(--garis);border-radius:11px;padding:9px 11px;font-weight:600;font-size:13px;min-height:40px}
 #p2 .danger{color:#db5151}
-#p2 .rowK{border-bottom:1px solid var(--garis);padding:10px 0}
-#p2 .rowK strong{flex:1;min-width:100px;font-size:14px;overflow-wrap:anywhere}
+#p2 .rowK{border-bottom:1px solid var(--garis);padding:9px 0;flex-wrap:nowrap}
+#p2 .rowK:last-child{border-bottom:0}
+#p2 .rowK strong{flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+#p2 .rowK .jn{width:24px;height:24px;font-size:10.5px}
+#p2 .rowK .mini{min-height:36px;padding:6px 10px;font-size:12.5px;flex:none}
+#barisM{background:var(--kad);border:1px solid var(--garis);border-radius:13px;padding:2px 11px;margin-top:10px;font-size:13px;color:var(--muted)}
+#barisM:empty{display:none}
+#cariM{margin-top:4px;width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:var(--kertas);
+  border:1.5px solid var(--garis);border-radius:12px;padding:11px 13px}
+#p2 .footK{bottom:calc(-1*(env(safe-area-inset-bottom) + 18px));padding-bottom:calc(env(safe-area-inset-bottom) + 14px);margin-top:12px}
 #p2 select{appearance:auto;padding-right:5px}
 #p2 summary{font-size:14px;font-weight:700;cursor:pointer;padding:12px 0}
 #p2 .cardK{background:var(--kertas);padding:13px;border-radius:15px;margin:10px 0}
@@ -698,7 +959,7 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
 </style>
 <div class="field"><label for="pilihK">Kelas</label><select id="pilihK"></select></div>
 <p class="hint" id="kiraanK"></p>
-<details id="urusK"><summary>Tetapan kelas</summary>
+<details id="urusK"><summary>Tambah / tukar nama / padam kelas</summary>
 <div class="flexK"><button class="mini" id="baruK">+ Tambah kelas</button><button class="mini" id="ubahK">Tukar nama</button><button class="mini danger" id="padamK">Padam kelas</button></div>
 <div class="cardK field" id="borangK" hidden><label for="namaKelas">Nama penuh kelas</label><input id="namaKelas" type="text" maxlength="80" placeholder="Contoh 5 INSPIRASI">
 <div class="flexK"><button class="kedua" id="okK">Tambah</button><button class="mini" id="batalK">Batal</button></div></div>
@@ -709,10 +970,10 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
 <div class="flexK" style="margin-top:10px"><div style="flex:1"><label for="jantinaM">Jantina</label><select id="jantinaM"><option value="">Pilih</option><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>
 <div style="flex:1.6;min-width:120px"><label for="destM">Kelas tujuan</label><select id="destM"></select></div></div>
 <button class="utama" id="okM"></button><button class="kedua" id="batalM">Batal</button></div>
-<input id="cariM" type="text" placeholder="Cari nama dalam kelas" aria-label="Cari nama dalam kelas">
+<input id="cariM" type="search" placeholder="Cari nama dalam kelas" aria-label="Cari nama dalam kelas">
 <div id="barisM"></div>
-<details id="bulkK"><summary>Edit senarai kelas secara pukal</summary><p class="hint">Satu nama setiap baris. Gunakan L|Ahmad atau P|Aisyah.</p><textarea id="bulkNames" aria-label="Senarai kelas"></textarea><button id="applyBulk" class="kedua">Kemas kini draf kelas</button></details>
-<details><summary>Import Excel seluruh sekolah</summary><p class="hint">Import menggantikan semua kelas dalam draf. Sertakan setiap kelas dalam fail.</p>
+<details id="bulkK"><summary>Tampal senarai nama sekali gus</summary><p class="hint">Satu nama setiap baris. Gunakan L|Ahmad atau P|Aisyah.</p><textarea id="bulkNames" aria-label="Senarai kelas"></textarea><button id="applyBulk" class="kedua">Kemas kini draf kelas</button></details>
+<details><summary>Import Excel APDM seluruh sekolah</summary><p class="hint">Import menggantikan semua kelas dalam draf. Sertakan setiap kelas dalam fail.</p>
 <button class="kedua" id="btnImport">Pilih fail Excel</button><input type="file" id="fileXls" accept=".xlsx,.xls" hidden></details>
 <div class="footK"><p class="hint" role="status" id="statusK"></p><div class="flexK"><button class="mini" style="flex:0 0 auto" id="resetK">Batal draf</button><button class="utama" id="btnSimpanKelas">Simpan perubahan</button></div></div>
     </div>
@@ -868,6 +1129,14 @@ let DB={};                                    // { "5 ILTIZAM": ["L|Nama", ...] 
 let TG={botToken:'',chatId:'',mono:false};
 let kelasKini='', absen=new Set(), ADMIN=false, tapis='';
 let SEKOLAH=null, PERANAN='guru', LUPUT=false;
+let diubah=false;            // guru sudah menanda sesuatu sejak kelas/tarikh dimuat
+let rekodKini=null;          // rekod yang sudah dihantar untuk kelas + tarikh ini
+const VERSI_APP='v2.0';
+const teksTarikh=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const paparTarikh=v=>{ const d=new Date(v+'T00:00:00'); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`; };
+const kunciIngat=()=>'ez_kelas_'+(SEKOLAH?.id||'');
+const ingatKelas=()=>{ try{ return localStorage.getItem(kunciIngat())||''; }catch{ return ''; } };
+const simpanIngatKelas=k=>{ try{ if(k) localStorage.setItem(kunciIngat(),k); }catch{} };
 
 function parse(list){
   return (list||[]).map(s=>{
@@ -891,8 +1160,13 @@ window.EZ={
   muatKelas(obj){
     DB=obj||{};
     const keys=Object.keys(DB).sort((a,b)=>a.localeCompare(b,'ms',{numeric:true}));
-    if(!keys.includes(kelasKini)) kelasKini=keys[0]||'';
-    absen.clear(); drawKelas(); loadEditor(true); render();
+    if(!keys.includes(kelasKini)){
+      const ingat=ingatKelas();
+      kelasKini = keys.includes(ingat) ? ingat : (keys[0]||'');
+    }
+    absen.clear(); diubah=false; rekodKini=null;
+    drawKelas(); loadEditor(true); render(); semakRekod();
+    if(keys.length && !localStorage.getItem('ez_faham')) $('panduan').hidden=false;
   },
   muatTelegram(t){
     TG={botToken:t?.botToken||'',chatId:t?.chatId||'',mono:!!t?.mono};
@@ -923,6 +1197,7 @@ window.EZ={
     $('btnLaporTg').hidden = !bos;
     $('btnPemilik').hidden = PERANAN!=='pemilik';
     $('btnTukarSekolah').hidden = (bilSekolah||0)<2 && PERANAN!=='pemilik';
+    $('kumpUrus').hidden = $('btnSet').hidden && $('btnPemilik').hidden && $('btnTukarSekolah').hidden;
     const l=$('lencana');
     l.textContent = PERANAN==='pemilik'?'Pemilik':PERANAN==='admin'?'Admin':'Guru';
     l.className='lencana '+(PERANAN==='guru'?'guru':PERANAN==='pemilik'?'pemilik':'');
@@ -976,10 +1251,12 @@ window.EZ={
   toast
 };
 
+let tarikhAuto=true;         // tarikh mengikut hari ini sehingga guru menukarnya
 function init(){
+  try{ temaKini=Math.max(0,TEMA.indexOf(localStorage.getItem('ez_tema')||'')); }catch{}
   pakaiTema();
-  const d=new Date();
-  $('tarikh').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  $('tarikh').value=teksTarikh(new Date());
+  $('labelVersi').textContent=CONFIG.JENAMA+' '+VERSI_APP;
   render();
 }
 function drawKelas(){
@@ -1032,13 +1309,14 @@ function rowsK(){
     const m=parse([raw])[0]; if(!m||!m.n.toLowerCase().includes(q))return;
     const row=document.createElement('div');row.className='flexK rowK';
     const title=document.createElement('strong');title.textContent=m.n;
-    const sex=document.createElement('small');sex.textContent=m.j; row.append(sex,title);
+    const sex=document.createElement('span');sex.className='jn';sex.textContent=m.j; row.append(sex,title);
     for(const del of [false,true]){
       const b=document.createElement('button');b.className='mini'+(del?' danger':'');
-      b.textContent=del?'Buang':'Edit / Pindah';
-      b.onclick=()=>{
+      b.textContent=del?'Buang':'Ubah';
+      b.setAttribute('aria-label',(del?'Buang ':'Ubah atau pindah ')+m.n);
+      b.onclick=async()=>{
         if(!del)return formM(i,m);
-        if(confirm('Buang '+m.n+' daripada '+activeK+'?')){
+        if(await sahkan('Buang '+m.n+' daripada '+activeK+'?',{tajuk:'Buang murid',ok:'Buang',bahaya:true})){
           draftK[activeK].splice(i,1);changeK(activeK,'Murid dikeluarkan daripada draf.');
         }
       };row.append(b);
@@ -1047,16 +1325,16 @@ function rowsK(){
   });
   if(!box.childElementCount&&activeK)box.textContent=q?'Tiada padanan.':'Belum ada murid.';
 }
-$('applyBulk').onclick=()=>{
+$('applyBulk').onclick=async()=>{
   const lines=$('bulkNames').value.split('\n').map(tidyK).filter(Boolean);
   if(!lines.length||lines.some(v=>!/^[LP]\|\s*\S/i.test(v)))return toast('Gunakan format L|Nama atau P|Nama.','bad');
-  if(confirm('Gantikan senarai '+activeK+' dengan '+lines.length+' murid?')){
+  if(await sahkan('Gantikan senarai '+activeK+' dengan '+lines.length+' murid?',{tajuk:'Kemas kini senarai'})){
     draftK[activeK]=parse(lines).map(m=>m.j+'|'+m.n);changeK(activeK,'Draf kelas dikemas kini.');
   }
 };
 $('cariM').oninput=rowsK;
 $('pilihK').onchange=e=>{activeK=e.target.value;paintK()};
-$('resetK').onclick=()=>{if(confirm('Batalkan semua perubahan yang belum disimpan?'))loadEditor(true)};
+$('resetK').onclick=async()=>{if(await sahkan('Batalkan semua perubahan yang belum disimpan?',{tajuk:'Batal draf',ok:'Batalkan draf',bahaya:true}))loadEditor(true)};
 $('batalK').onclick=$('batalM').onclick=closeK;
 for(const id of ['baruK','ubahK']) $(id).onclick=()=>{
   closeK();renameK=id==='ubahK';$('borangK').hidden=false;
@@ -1072,9 +1350,9 @@ $('okK').onclick=()=>{
   if(renameK)delete draftK[activeK];
   changeK(k,renameK?'Nama kelas ditukar.':'Kelas ditambah.');
 };
-$('padamK').onclick=()=>{
+$('padamK').onclick=async()=>{
   if(draftK[activeK].length)return toast('Pindahkan atau buang murid dahulu.','bad');
-  if(confirm('Padam kelas kosong '+activeK+'?')){delete draftK[activeK];changeK('','Kelas dipadam daripada draf.')}
+  if(await sahkan('Padam kelas kosong '+activeK+'?',{tajuk:'Padam kelas',ok:'Padam',bahaya:true})){delete draftK[activeK];changeK('','Kelas dipadam daripada draf.')}
 };
 function formM(i,m){
   closeK();editM=i;$('borangM').hidden=false;$('baruM').hidden=true;
@@ -1084,13 +1362,13 @@ function formM(i,m){
 }
 $('baruM').onclick=()=>formM(-1);
 $('destM').onchange=()=>{if(editM>=0)$('okM').textContent=$('destM').value===activeK?'Kemas kini murid':'Pindah murid'};
-$('okM').onclick=()=>{
+$('okM').onclick=async()=>{
   const n=tidyK($('namaM').value),j=$('jantinaM').value,k=$('destM').value;
   if(!n||!j||!k)return toast('Lengkapkan nama, jantina dan kelas.','bad');
   if(draftK[k].some((s,i)=>(activeK!==k||i!==editM)&&tidyK(parse([s])[0]?.n||'').toLowerCase()===n.toLowerCase()))
     return toast('Nama ini sudah ada dalam kelas tersebut.','bad');
   const move=editM>=0&&activeK!==k;
-  if(move&&!confirm('Pindah '+n+' dari '+activeK+' ke '+k+'?'))return;
+  if(move&&!await sahkan('Pindah '+n+' dari '+activeK+' ke '+k+'?',{tajuk:'Pindah murid',ok:'Pindah'}))return;
   if(editM>=0)draftK[activeK].splice(editM,1);
   draftK[k].push(j+'|'+n);draftK[k].sort((a,b)=>a.slice(2).localeCompare(b.slice(2),'ms'));
   changeK(k,move?'Murid dipindahkan ke '+k+'.':'Senarai dikemas kini.');
@@ -1099,37 +1377,61 @@ window.addEventListener('beforeunload',e=>{if(dirtyK){e.preventDefault();e.retur
 
 
 const IKON_X='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>';
+const IKON_OK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 
 function drawRoll(){
   const box=$('roll'), list=murid();
   box.innerHTML='';
   if(!list.length){
-    box.innerHTML='<div class="kosong">Senarai murid belum dimuatkan.<br>Hubungi admin sekolah untuk mengisinya.</div>';
+    box.innerHTML = Object.keys(DB).length
+      ? '<div class="kosong">Kelas ini belum ada murid.<br>Admin boleh menambahnya di <b>Menu → Tetapan admin → Murid &amp; kelas</b>.</div>'
+      : '<div class="kosong">Senarai murid belum dimuatkan.<br>Hubungi admin sekolah untuk mengisinya.</div>';
     return;
   }
   const q=tapis.toLowerCase();
   let nampak=0;
+  const frag=document.createDocumentFragment();
   list.forEach((m,i)=>{
     const row=document.createElement('div');
-    row.className='pupil'+(absen.has(i)?' absent':'');
+    row.className='pupil';
     row.setAttribute('role','button');
-    row.setAttribute('aria-pressed',absen.has(i)?'true':'false');
+    row.tabIndex=0;
+    row.dataset.i=i;
     if(q && !m.n.toLowerCase().includes(q)) row.hidden=true; else nampak++;
-    row.innerHTML=`<span class="no">${pad(i+1)}</span><span class="jn">${m.j}</span><span class="nm"></span>`+
-                  `<span class="st">${absen.has(i)?IKON_X:''}</span>`;
-    row.querySelector('.nm').textContent=m.n;
-    row.addEventListener('click',()=>{
-      absen.has(i)?absen.delete(i):absen.add(i);
-      getar(12); render();
-    });
-    box.appendChild(row);
+    row.innerHTML=`<span class="no">${pad(i+1)}</span><span class="jn">${m.j}</span>`+
+                  `<span class="nm"><span></span><small>Tidak hadir</small></span><span class="st"></span>`;
+    row.querySelector('.nm span').textContent=m.n;
+    kemasBaris(row,i);
+    frag.appendChild(row);
   });
+  box.appendChild(frag);
   if(q && !nampak){
     const e=document.createElement('div');
     e.className='kosong'; e.textContent='Tiada nama sepadan dengan "'+tapis+'".';
     box.appendChild(e);
   }
 }
+function kemasBaris(row,i){
+  const tak=absen.has(i);
+  row.classList.toggle('absent',tak);
+  row.setAttribute('aria-pressed',tak?'true':'false');
+  row.setAttribute('aria-label',row.querySelector('.nm span').textContent+(tak?', tidak hadir':', hadir'));
+  row.querySelector('.st').innerHTML=tak?IKON_X:IKON_OK;
+}
+function togol(row){
+  const i=+row.dataset.i;
+  absen.has(i)?absen.delete(i):absen.add(i);
+  diubah=true; getar(12);
+  kemasBaris(row,i); kemasRingkas();
+}
+$('roll').addEventListener('click',e=>{
+  const row=e.target.closest('.pupil'); if(row) togol(row);
+});
+$('roll').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const row=e.target.closest('.pupil'); if(!row) return;
+  e.preventDefault(); togol(row);
+});
 function drawTicks(k){
   const t=$('ticks'); t.innerHTML='';
   k.list.forEach((_,i)=>{
@@ -1164,7 +1466,8 @@ function buildMsg(){
   m+= nama.length?nama.map((s,i)=>`${i+1}. ${s}`).join('\n'):'TIADA — SEMUA HADIR';
   return m;
 }
-function render(){
+/* kemas kini nombor, jalur dan butang tanpa melukis semula senarai */
+function kemasRingkas(){
   const k=kira();
   const d=$('tarikh').value?new Date($('tarikh').value+'T00:00:00'):new Date();
   $('tHadir').textContent=`${pad(k.hadir)}/${pad(k.jumlah)}`;
@@ -1172,23 +1475,103 @@ function render(){
   $('tL').textContent=`${pad(k.lh)}/${pad(k.lj)}`;
   $('tP').textContent=`${pad(k.ph)}/${pad(k.pj)}`;
   $('tA').textContent=k.tak;
-  drawRoll(); drawTicks(k);
-  $('preview').textContent=buildMsg();
-  const t=new Date(); $('stampTime').textContent=`${pad(t.getHours())}:${pad(t.getMinutes())}`;
+  $('btnReset').disabled=!k.tak;
+  drawTicks(k);
+  $('ringkasHantar').textContent = k.jumlah
+    ? `${k.hadir} hadir · ${k.tak} tidak hadir`
+    : 'Tiada murid dalam kelas ini';
+  $('labelHantar').textContent = !rekodKini ? 'Semak & hantar' : diubah ? 'Hantar kemas kini' : 'Sudah dihantar';
+  paparStatusHantar();
+  if($('sheetMsg').classList.contains('open')) isiSemak();
+}
+function render(){ drawRoll(); kemasRingkas(); semakTarikh(); paparStatusHantar(); }
+
+/* ── amaran tarikh ──────────────────────────────────────────── */
+function semakTarikh(){
+  const v=$('tarikh').value, hariIni=teksTarikh(new Date());
+  let nota='';
+  if(v && v!==hariIni){
+    nota = v>hariIni ? 'Tarikh ini belum tiba ('+paparTarikh(v)+').'
+                     : 'Anda merekod untuk tarikh lepas ('+paparTarikh(v)+').';
+  } else if(window.EZ.adalahHariSekolah && !window.EZ.adalahHariSekolah(new Date())){
+    nota='Hari ini bukan hari persekolahan mengikut tetapan sekolah.';
+  }
+  $('notaTarikh').hidden=!nota;
+  $('notaTarikhTeks').textContent=nota;
+  $('btnHariIni').hidden = !v || v===hariIni;
+}
+$('btnHariIni').addEventListener('click',()=>{
+  $('tarikh').value=teksTarikh(new Date()); tarikhAuto=true; diubah=false;
+  render(); semakRekod();
+});
+
+/* ── rekod sedia ada: papar status & isi semula tanda ───────── */
+let tokenSemak=0;
+function paparStatusHantar(){
+  const r=rekodKini;
+  $('statusHantar').hidden=!r;
+  $('btnSend').classList.toggle('sudah',!!r && !diubah);
+  if(!r) return;
+  let masa='';
+  if(r.masaMs){ const t=new Date(r.masaMs); masa=' pukul '+pad(t.getHours())+':'+pad(t.getMinutes()); }
+  const oleh = r.oleh ? ' oleh '+String(r.oleh).split('@')[0] : '';
+  $('statusHantarTeks').textContent = 'Laporan kelas ini sudah dihantar'+masa+oleh+'.'+
+    (diubah ? ' Anda ada perubahan yang belum dihantar.' : '');
+}
+async function semakRekod(){
+  const t=++tokenSemak;
+  const tarikh=$('tarikh').value, k=kelasKini;
+  rekodKini=null; paparStatusHantar(); kemasRingkas();
+  if(!tarikh||!k||!window.EZfs?.ambilRekod) return;
+  let r=null;
+  try{ r=await window.EZfs.ambilRekod(tarikh,k); }catch{}
+  if(t!==tokenSemak||!r) return;
+  rekodKini=r;
+  if(!diubah){
+    const tak=new Set(r.tidakHadir||[]);
+    absen.clear();
+    murid().forEach((m,i)=>{ if(tak.has(m.n)) absen.add(i); });
+    drawRoll();
+  }
+  kemasRingkas(); paparStatusHantar();
 }
 
 $('kelas').addEventListener('change',e=>{
-  kelasKini=e.target.value; absen.clear(); $('cari').value=''; tapis='';
-  loadEditor(); render();
+  kelasKini=e.target.value; simpanIngatKelas(kelasKini);
+  absen.clear(); diubah=false; $('cari').value=''; tapis='';
+  loadEditor(); render(); semakRekod();
   document.querySelector('.skrol').scrollTop=0;
 });
-$('tarikh').addEventListener('change',render);
+$('tarikh').addEventListener('change',()=>{
+  if(!$('tarikh').value) $('tarikh').value=teksTarikh(new Date());
+  tarikhAuto = $('tarikh').value===teksTarikh(new Date());
+  render(); semakRekod();
+});
+/* app dibiarkan terbuka semalaman: kemas kini tarikh ke hari ini */
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||!tarikhAuto) return;
+  const kini=teksTarikh(new Date());
+  if($('tarikh').value!==kini){ $('tarikh').value=kini; absen.clear(); diubah=false; render(); semakRekod(); }
+});
 $('cari').addEventListener('input',e=>{ tapis=e.target.value.trim(); drawRoll(); });
 $('btnReset').addEventListener('click',()=>{
   if(!absen.size) return toast('Semua murid sudah ditanda hadir.');
-  absen.clear(); getar(15); render(); toast('Semua murid ditanda hadir.');
+  const simpanan=[...absen];
+  absen.clear(); diubah=true; getar(15); render();
+  toast('Semua murid ditanda hadir.','',{aksi:'Buat asal',fn:()=>{
+    simpanan.forEach(i=>absen.add(i)); render(); toast('Tanda tidak hadir dipulihkan.');
+  }});
+});
+$('btnFaham').addEventListener('click',()=>{
+  $('panduan').hidden=true;
+  try{ localStorage.setItem('ez_faham','1'); }catch{}
 });
 
+/* ── luar talian ────────────────────────────────────────────── */
+function semakTalian(){ $('bannerTalian').hidden=navigator.onLine!==false; }
+addEventListener('online',()=>{ semakTalian(); toast('Talian internet pulih.','good'); });
+addEventListener('offline',semakTalian);
+semakTalian();
 
 
 /* ── ukur tinggi skrin sebenar ───────────────────────────────── */
@@ -1252,6 +1635,7 @@ function pakaiTema(){
 }
 function tukarTema(){
   temaKini=(temaKini+1)%TEMA.length; pakaiTema(); getar(8);
+  try{ localStorage.setItem('ez_tema',TEMA[temaKini]); }catch{}
   toast('Tema: '+LABEL[TEMA[temaKini]]);
 }
 $('btnTema').addEventListener('click',tukarTema);
@@ -1278,7 +1662,7 @@ $('btnDiag').addEventListener('click',async()=>{
     d.tokenFirestore ? 'Token pelayan : '+d.tokenFirestore : null,
     d.swRalat ? '\nRalat SW: '+d.swRalat : null
   ].filter(Boolean);
-  alert(baris.join('\n'));
+  maklumat('Diagnostik notifikasi','Hantar butiran ini kepada penyedia jika notifikasi tidak sampai.',baris.slice(2).join('\n'));
 });
 
 $('btnUjiNotif').addEventListener('click',async()=>{
@@ -1288,7 +1672,7 @@ $('btnUjiNotif').addEventListener('click',async()=>{
 
   // gagal sebelum sampai ke pelayan
   if(!r?.ok && !r?.data){
-    return alert('Ujian gagal sebelum sampai ke pelayan.\n\n'+(r?.sebab||'Sebab tidak diketahui.'));
+    return maklumat('Ujian gagal',r?.sebab||'Sebab tidak diketahui.');
   }
 
   const d=r.data||{};
@@ -1308,33 +1692,180 @@ $('btnUjiNotif').addEventListener('click',async()=>{
     d.kodRalat?.length  ? 'Kod      : '+d.kodRalat.join(', ') : null,
     d.ralat             ? '\nRalat    : '+d.ralat : null
   ].filter(Boolean);
-  alert(baris.join('\n'));
+  maklumat('Ujian tidak berjaya','Pelayan menjawab tetapi notifikasi tidak dihantar.',baris.slice(2).join('\n'));
 });
 
 /* ── helaian ────────────────────────────────────────────────── */
-function bukaSheet(id){ $(id).classList.add('open'); }
-function tutupSheet(id){ $(id).classList.remove('open'); }
+/* Setiap helaian yang dibuka menambah satu entri sejarah, supaya
+   butang Back pada Android menutup helaian dan bukan keluar app. */
+const tindan=[]; let abaiPop=0;
+function bukaSheet(id){
+  const el=$(id); if(!el||el.classList.contains('open')) return;
+  el.classList.add('open'); tindan.push(id);
+  try{ history.pushState({ezHelaian:tindan.length},''); }catch{}
+  setTimeout(()=>{ const f=el.querySelector('.sheet-in'); if(f){ f.scrollTop=0; } },0);
+}
+function lepasSheet(id){
+  const el=$(id); if(!el||!el.classList.contains('open')) return false;
+  el.classList.remove('open');
+  const i=tindan.lastIndexOf(id); if(i>=0) tindan.splice(i,1);
+  el.dispatchEvent(new Event('tutup'));
+  return true;
+}
+function tutupSheet(id){
+  if(!lepasSheet(id)) return;
+  abaiPop++; history.back();
+}
+/* tukar dari satu helaian ke helaian lain tanpa mengganggu sejarah */
+function tukarSheet(dari,ke){
+  if(!lepasSheet(dari)) return bukaSheet(ke);
+  const el=$(ke); if(el.classList.contains('open')) return;
+  el.classList.add('open'); tindan.push(ke);
+}
+function tutupSemua(){
+  const n=tindan.length; if(!n) return;
+  [...tindan].forEach(lepasSheet);
+  abaiPop++; history.go(-n);
+}
+addEventListener('popstate',()=>{
+  if(abaiPop>0){ abaiPop--; return; }
+  const id=tindan[tindan.length-1];
+  if(id) lepasSheet(id);
+});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape' && tindan.length) tutupSheet(tindan[tindan.length-1]);
+});
 document.querySelectorAll('[data-tutup]').forEach(b=>b.addEventListener('click',()=>tutupSheet(b.dataset.tutup)));
-document.querySelectorAll('.sheet').forEach(sh=>sh.addEventListener('click',e=>{ if(e.target===sh) sh.classList.remove('open'); }));
+document.querySelectorAll('.sheet').forEach(sh=>sh.addEventListener('click',e=>{ if(e.target===sh) tutupSheet(sh.id); }));
 $('btnMenu').addEventListener('click',()=>bukaSheet('sheetMenu'));
-$('btnPeek').addEventListener('click',()=>{ render(); bukaSheet('sheetMsg'); });
+
+/* ── dialog dalam app: ganti alert / confirm / prompt ──────── */
+function dialog({tajuk='', teks='', pre='', input=null, butang=[], grid=false, batal='Batal'}={}){
+  return new Promise(selesai=>{
+    const sh=$('sheetDialog');
+    const sudahBuka=sh.classList.contains('open');
+    if(sudahBuka) lepasSheet('sheetDialog');
+    $('dlgTajuk').textContent=tajuk;
+    $('dlgTeks').textContent=teks; $('dlgTeks').hidden=!teks;
+    $('dlgPre').textContent=pre;   $('dlgPre').hidden=!pre;
+    const kotak=$('dlgInputKotak'), inp=$('dlgInput');
+    kotak.hidden=!input;
+    if(input){
+      inp.type=input.type||'text'; inp.value=input.value||''; inp.placeholder=input.placeholder||'';
+      inp.inputMode=input.inputMode||'';
+    }
+    const box=$('dlgButang'); box.replaceChildren(); box.classList.toggle('grid',!!grid);
+    let siap=false;
+    const habis=v=>{
+      if(siap) return; siap=true;
+      sh.removeEventListener('tutup',onTutup);
+      if(sh.classList.contains('open')) tutupSheet('sheetDialog');
+      selesai(v);
+    };
+    const onTutup=()=>{ if(!siap){ siap=true; sh.removeEventListener('tutup',onTutup); selesai(null); } };
+    sh.addEventListener('tutup',onTutup);
+    const senarai=[...butang];
+    if(batal) senarai.push({label:batal, nilai:null, jenis:'batal'});
+    senarai.forEach(bt=>{
+      const b=document.createElement('button');
+      if(bt.jenis) b.className=bt.jenis;
+      b.textContent=bt.label;
+      if(bt.kecil){ const k=document.createElement('small'); k.textContent=bt.kecil; b.appendChild(k); }
+      b.addEventListener('click',()=>{
+        if(bt.fn){ bt.fn(); return; }
+        habis(input && bt.nilai!==null ? {nilai:bt.nilai, input:inp.value} : bt.nilai);
+      });
+      box.appendChild(b);
+    });
+    if(input) inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); habis({nilai:'ok',input:inp.value}); } };
+    if(sudahBuka){ sh.classList.add('open'); tindan.push('sheetDialog'); }
+    else bukaSheet('sheetDialog');
+    if(input) setTimeout(()=>inp.focus(),260);
+  });
+}
+/* sahkan('Teks?') → true / false */
+async function sahkan(teks,{tajuk='Sahkan',ok='Ya, teruskan',bahaya=false}={}){
+  return (await dialog({tajuk, teks, butang:[{label:ok, nilai:true, jenis:bahaya?'bahaya':'utama'}]}))===true;
+}
+/* minta('Tajuk','teks',{type}) → rentetan, atau null jika dibatalkan */
+async function minta(tajuk,teks,input,ok='Simpan'){
+  const r=await dialog({tajuk, teks, input:input||{}, butang:[{label:ok, nilai:'ok', jenis:'utama'}]});
+  return r ? r.input : null;
+}
+/* paparan maklumat panjang dengan butang salin */
+function maklumat(tajuk,teks,pre){
+  return dialog({tajuk, teks, pre, batal:'Tutup', butang: pre ? [{label:'Salin butiran', jenis:'', fn:async()=>{ await salin(pre); toast('Disalin.','good'); }}] : []});
+}
+Object.assign(window.EZ,{dialog,sahkan,minta,maklumat,bukaSheet,tutupSheet,tutupSemua});
+
+/* ── semak & hantar ─────────────────────────────────────────── */
+function isiSemak(){
+  const k=kira(), v=$('tarikh').value;
+  const d=v?new Date(v+'T00:00:00'):new Date();
+  $('semakKelas').textContent=kelasKini||'—';
+  $('semakTarikh').textContent=HARI[d.getDay()].charAt(0)+HARI[d.getDay()].slice(1).toLowerCase()+', '+paparTarikh(v||teksTarikh(d));
+  $('sHadir').textContent=k.hadir+'/'+k.jumlah;
+  $('sL').textContent=k.lh+'/'+k.lj;
+  $('sP').textContent=k.ph+'/'+k.pj;
+  $('sTak').textContent=k.tak;
+  const box=$('senaraiTak'); box.replaceChildren();
+  if(!k.tak){
+    box.innerHTML='<div class="semua-hadir">✓ Semua murid hadir</div>';
+  } else {
+    const w=document.createElement('div'); w.className='cip-senarai';
+    k.list.forEach((m,i)=>{
+      if(!absen.has(i)) return;
+      const c=document.createElement('button'); c.className='cip';
+      c.innerHTML='<span></span><i aria-hidden="true">×</i>';
+      c.querySelector('span').textContent=m.n;
+      c.setAttribute('aria-label','Tanda '+m.n+' sebagai hadir');
+      c.addEventListener('click',()=>{ absen.delete(i); diubah=true; getar(10); drawRoll(); kemasRingkas(); });
+      w.appendChild(c);
+    });
+    box.appendChild(w);
+  }
+  $('hintTak').hidden=!k.tak;
+  $('preview').textContent=buildMsg();
+  const t=new Date(); $('stampTime').textContent=`${pad(t.getHours())}:${pad(t.getMinutes())}`;
+
+  const adaTg=!!TG.chatId;
+  let amaran='';
+  if(LUPUT) amaran='Langganan sekolah ini telah tamat. Laporan tidak boleh dihantar.';
+  else if(!adaTg) amaran='Telegram belum ditetapkan oleh admin. Rekod tetap disimpan dalam laporan sekolah; guna Salin atau WhatsApp untuk berkongsi.';
+  else if(rekodKini) amaran='Laporan kelas ini sudah dihantar untuk tarikh ini. Menghantar semula akan mengemas kini rekod dan menghantar mesej baharu ke Telegram.';
+  $('amaranHantar').hidden=!amaran; $('amaranHantar').textContent=amaran;
+  $('labelHantarTg').textContent = !adaTg ? 'Simpan rekod' : rekodKini ? 'Hantar semula ke Telegram' : 'Hantar ke Telegram';
+  $('btnHantarTg').disabled=LUPUT||!k.jumlah;
+}
+$('btnSend').addEventListener('click',()=>{
+  if(!kelasKini||!kira().jumlah) return toast('Tiada murid dalam kelas ini.','bad');
+  isiSemak(); bukaSheet('sheetMsg');
+});
 
 /* ── panel admin ────────────────────────────────────────────── */
 function openSheet(pane='p1'){
   if(!(PERANAN==='admin'||PERANAN==='pemilik')) return toast('Tetapan hanya untuk admin sekolah.','bad');
-  tutupSheet('sheetMenu');
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.pane===pane));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===pane));
-  $('sheet').classList.add('open');
+  if(!$('sheet').classList.contains('open')) tukarSheet('sheetMenu','sheet');
 }
-$('btnSet').addEventListener('click',()=>{ tutupSheet('sheetMenu'); openSheet('p1'); });
+$('btnSet').addEventListener('click',()=>openSheet('p1'));
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>openSheet(t.dataset.pane)));
 document.querySelectorAll('.tab2').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('.tab2').forEach(x=>x.classList.toggle('on',x===t));
   document.querySelectorAll('.pane2').forEach(p=>p.classList.toggle('on',p.id===t.dataset.pane2));
 }));
-$('btnTukarSekolah').addEventListener('click',()=>{ tutupSheet('sheetMenu'); bukaSheet('sheetSekolah'); });
-$('btnPemilik').addEventListener('click',()=>{ tutupSheet('sheetMenu'); bukaSheet('sheetPemilik'); });
+$('btnTukarSekolah').addEventListener('click',()=>tukarSheet('sheetMenu','sheetSekolah'));
+$('btnPemilik').addEventListener('click',()=>tukarSheet('sheetMenu','sheetPemilik'));
+$('btnPanduan').addEventListener('click',()=>{
+  tutupSheet('sheetMenu');
+  $('panduan').hidden=false;
+  document.querySelector('.skrol').scrollTop=0;
+});
+$('btnLihatToken').addEventListener('click',()=>{
+  const t=$('token'); t.type = t.type==='password' ? 'text' : 'password';
+  $('btnLihatToken').setAttribute('aria-label', t.type==='password'?'Tunjuk token':'Sembunyi token');
+});
 $('sNama').addEventListener('input',e=>{
   if(!$('sId').dataset.manual)
     $('sId').value=e.target.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
@@ -1401,16 +1932,26 @@ $('fileXls').addEventListener('change',async e=>{
     keys.forEach(k=>bank[k].sort((a,b)=>a.slice(2).localeCompare(b.slice(2),'ms')));
 
     if(importBase!==DB||$('p2').inert)return toast('Sila pilih fail semula.','bad');
-    if(confirm('Gantikan seluruh draf dengan '+keys.length+' kelas dan '+Object.values(bank).flat().length+' murid? '+langkau+' dilangkau.')){draftK=bank;changeK(keys[0],'Import dalam draf. Semak sebelum simpan.')}
+    e.target.value='';
+    const ok=await sahkan('Gantikan seluruh draf dengan '+keys.length+' kelas dan '+Object.values(bank).flat().length+' murid?'+(langkau?'\n\n'+langkau+' murid dilangkau (bukan BERSEKOLAH).':''),{tajuk:'Import Excel',ok:'Gantikan draf'});
+    if(ok && importBase===DB && !$('p2').inert){draftK=bank;changeK(keys[0],'Import dalam draf. Semak sebelum simpan.')}
   }catch(err){ toast('Gagal baca fail: '+err.message,'bad'); }
   e.target.value='';
 });
 
 /* ── toast ──────────────────────────────────────────────────── */
 let tId;
-function toast(msg,kind=''){
-  const t=$('toast'); t.textContent=msg; t.className='toast show '+kind;
-  clearTimeout(tId); tId=setTimeout(()=>t.className='toast '+kind,3600);
+function toast(msg,kind='',opt){
+  const t=$('toast');
+  t.replaceChildren();
+  const span=document.createElement('span'); span.textContent=msg; t.appendChild(span);
+  if(opt?.aksi){
+    const b=document.createElement('button'); b.textContent=opt.aksi;
+    b.addEventListener('click',()=>{ clearTimeout(tId); t.className='toast '+kind; opt.fn&&opt.fn(); });
+    t.appendChild(b);
+  }
+  t.className='toast show '+kind+(opt?.aksi?' ada-aksi':'');
+  clearTimeout(tId); tId=setTimeout(()=>t.className='toast '+kind, opt?.aksi?6000:(kind==='bad'?5200:3600));
 }
 
 
@@ -1460,8 +2001,7 @@ document.querySelectorAll('.tab3').forEach(t=>t.addEventListener('click',()=>{
   window.EZfs?.muatLaporan(julatKini);
 }));
 $('btnLaporan').addEventListener('click',()=>{
-  tutupSheet('sheetMenu');
-  bukaSheet('sheetLapor');
+  tukarSheet('sheetMenu','sheetLapor');
   window.EZfs?.muatLaporan(julatKini);
 });
 
@@ -1543,10 +2083,11 @@ window.EZ.setPeringatan=function(mod,jam){
   $('btnUjiNotif').hidden = mod!=='awan';
   $('labelPeringatan').textContent =
     mod==='awan'     ? 'Hidup'
-  : mod==='tempatan' ? (jamTempatan+':00 pagi')
+  : mod==='tempatan' ? labelJam(jamTempatan)
   :                    'Tutup';
 };
 window.EZ.jamPeringatan=()=>jamTempatan;
+function labelJam(j){ return (j>12?j-12:j)+':00 '+(j>=12?'tengah hari':'pagi'); }
 
 function jadualTempatan(){
   clearTimeout(penandaJam);
@@ -1574,41 +2115,14 @@ async function mintaIzin(){
 
 $('btnPeringatan').addEventListener('click',async()=>{
   if(modPeringatan!=='tutup'){
+    if(!await sahkan('Matikan peringatan harian pada peranti ini?',{tajuk:'Peringatan harian',ok:'Matikan'})) return;
     if(modPeringatan==='awan') await window.EZfs?.matikanTolak?.();
     modPeringatan='tutup'; jadualTempatan(); window.EZ.setPeringatan('tutup');
-
-/* isi pilihan jam 6 pagi hingga 1 petang */
-(function isiJam(){
-  [['jamPagi',7],['jamSemak',10]].forEach(([id,lalai])=>{
-    const s=$(id);
-    for(let j=6;j<=13;j++){
-      const o=document.createElement('option');
-      o.value=j; o.textContent=(j>12?(j-12):j)+':30 '+(j>=12?'petang':'pagi');
-      s.appendChild(o);
-    }
-    s.value=lalai;
-  });
-})();
-let HARI_SEKOLAH=null;   // null = belum ditetapkan, anggap semua hari
-window.EZ.muatJam=function(t){
-  $('jamPagi').value  = t?.jamPagi  ?? 7;
-  $('jamSemak').value = t?.jamSemak ?? 10;
-  $('peringatanAktif').checked = t?.aktif !== false;
-  HARI_SEKOLAH = Array.isArray(t?.hariSekolah) && t.hariSekolah.length ? t.hariSekolah : null;
-  $('hariSekolah').value = (HARI_SEKOLAH || [1,2,3,4,5]).join(',');
-};
-window.EZ.ambilJam=()=>({
-  jamPagi:  parseInt($('jamPagi').value,10),
-  jamSemak: parseInt($('jamSemak').value,10),
-  hariSekolah: $('hariSekolah').value.split(',').map(Number),
-  aktif:    $('peringatanAktif').checked
-});
-/* null bermakna belum ditetapkan — jangan sembunyikan apa-apa */
-window.EZ.hariSekolah = ()=>HARI_SEKOLAH;
-window.EZ.adalahHariSekolah = d => !HARI_SEKOLAH || HARI_SEKOLAH.includes(d.getDay());
     return toast('Peringatan dimatikan.');
   }
+  tutupSheet('sheetMenu');
   if(!await mintaIzin()) return;
+  toast('Menghidupkan peringatan…');
 
   // Cuba notifikasi awan dahulu (berfungsi walaupun app ditutup)
   let sebab='Modul Firebase belum siap. Tutup app dan buka semula.';
@@ -1621,13 +2135,16 @@ window.EZ.adalahHariSekolah = d => !HARI_SEKOLAH || HARI_SEKOLAH.includes(d.getD
     sebab=r?.sebab||sebab;
   }
   // Sandaran: peringatan tempatan
-  alert('Notifikasi awan tidak dapat dihidupkan.\n\nSebab: '+sebab+
-        '\n\nApp akan guna peringatan tempatan sebagai ganti.');
-  const jam=parseInt(prompt('Peringatan tempatan pada pukul berapa pagi? (6 hingga 12)','8'),10);
-  if(!(jam>=6&&jam<=12)) return toast('Masukkan nombor antara 6 dan 12.','bad');
+  const jam=await dialog({
+    tajuk:'Guna peringatan tempatan?',
+    teks:'Notifikasi awan tidak dapat dihidupkan.\nSebab: '+sebab+'\n\nSebagai ganti, app boleh mengingatkan anda sendiri selagi app masih terbuka di latar belakang. Pilih waktu:',
+    grid:true,
+    butang:[6,7,8,9,10,11,12].map(j=>({label:labelJam(j), nilai:j}))
+  });
+  if(jam==null) return;
   jamTempatan=jam; modPeringatan='tempatan';
   window.EZ.setPeringatan('tempatan',jam); jadualTempatan();
-  toast('Peringatan tempatan pada '+jam+':00 pagi. Berfungsi selagi app dalam ingatan telefon.','good');
+  toast('Peringatan tempatan pada '+labelJam(jam)+'. Berfungsi selagi app dalam ingatan telefon.','good');
 });
 window.EZ.setPeringatan('tutup');
 
@@ -1681,11 +2198,47 @@ $('btnTest').addEventListener('click',async e=>{
   }catch(err){ toast(err.message,'bad'); }
   b.disabled=false; b.textContent='Semak sambungan';
 });
-$('btnSend').addEventListener('click',async()=>{
+/* Cari Chat ID kumpulan secara automatik melalui getUpdates */
+$('btnCariChat').addEventListener('click',async e=>{
+  const tok=$('token').value.trim();
+  if(!tok) return toast('Isi bot token dahulu.','bad');
+  const b=e.currentTarget, asal=b.textContent; b.disabled=true; b.textContent='Mencari…';
+  try{
+    const me=await tg('getMe',{},tok);
+    const up=await tg('getUpdates',{allowed_updates:['message','my_chat_member','channel_post']},tok);
+    const peta=new Map();
+    (up||[]).forEach(u=>{
+      const c=(u.message||u.my_chat_member||u.channel_post||u.edited_message)?.chat;
+      if(c && c.type!=='private') peta.set(String(c.id), c.title||String(c.id));
+    });
+    if(!peta.size){
+      await maklumat('Kumpulan belum dijumpai',
+        '1. Tambah @'+me.username+' ke kumpulan Telegram sekolah.\n'+
+        '2. Dalam kumpulan itu, taip /start@'+me.username+' dan hantar.\n'+
+        '3. Kembali ke sini dan tekan Cari automatik sekali lagi.');
+    } else {
+      const pilih=await dialog({
+        tajuk:'Pilih kumpulan sekolah',
+        teks:'Bot @'+me.username+' ditemui dalam kumpulan berikut:',
+        butang:[...peta].map(([id,t])=>({label:t, kecil:id, nilai:id}))
+      });
+      if(pilih){ $('chat').value=pilih; toast('Chat ID diisi. Tekan Simpan tetapan Telegram.','good'); }
+    }
+  }catch(err){
+    toast(String(err.message||err).includes('webhook')
+      ? 'Bot ini menggunakan webhook. Isi Chat ID secara manual.'
+      : err.message,'bad');
+  }
+  b.disabled=false; b.textContent=asal;
+});
+
+let sedangHantar=false;
+$('btnHantarTg').addEventListener('click',async()=>{
+  if(sedangHantar) return;
   if(LUPUT) return toast('Langganan sekolah ini telah tamat.','bad');
   if(!kira().jumlah) return toast('Tiada murid dalam kelas ini.','bad');
-  const b=$('btnSend'), asal=b.innerHTML;
-  b.disabled=true; b.textContent='Menghantar…';
+  const b=$('btnHantarTg'), label=$('labelHantarTg'), asal=label.textContent;
+  sedangHantar=true; b.disabled=true; label.textContent='Menghantar…';
 
   const k=kira();
   const rekod={
@@ -1697,11 +2250,20 @@ $('btnSend').addEventListener('click',async()=>{
   };
 
   /* Rekod disimpan DAHULU supaya laporan harian sentiasa tepat,
-     walaupun Telegram gagal (contohnya token salah atau tiada talian). */
-  let simpanOk=false;
-  try{
-    simpanOk = await window.EZfs?.simpanRekod(rekod) !== false;
-  }catch{ simpanOk=false; }
+     walaupun Telegram gagal (contohnya token salah atau tiada talian).
+     Tanpa internet, Firestore menyimpan rekod dalam peranti dan janji
+     tidak selesai sehingga talian pulih — jadi kita tidak menunggu
+     lebih daripada 8 saat. */
+  let simpan='gagal';
+  if(window.EZfs?.simpanRekod){
+    try{
+      const r=await Promise.race([
+        window.EZfs.simpanRekod(rekod),
+        new Promise(ok=>setTimeout(()=>ok('tertangguh'),8000))
+      ]);
+      simpan = r==='tertangguh' ? 'tertangguh' : (r!==false ? 'ok' : 'gagal');
+    }catch{ simpan='gagal'; }
+  }
 
   let tgOk=false, tgRalat='';
   if(TG.chatId){
@@ -1712,27 +2274,34 @@ $('btnSend').addEventListener('click',async()=>{
         : {chat_id:TG.chatId,text:teks});
       tgOk=true;
     }catch(err){ tgRalat=err.message||'gagal'; }
-  } else {
-    tgRalat='Chat ID belum ditetapkan oleh admin.';
   }
 
-  b.disabled=false; b.innerHTML=asal;
+  sedangHantar=false; b.disabled=false; label.textContent=asal;
+  const direkod = simpan!=='gagal';
+  if(direkod){
+    rekodKini={...rekod, masaMs:Date.now(), oleh:''};
+    diubah=false; tokenSemak++;
+  }
 
-  if(tgOk && simpanOk){
-    getar([12,60,12]);
-    tutupSheet('sheetMsg');
-    toast('Dihantar ke Telegram dan direkod dalam laporan.','good');
-  } else if(simpanOk && !tgOk){
-    getar(20);
-    tutupSheet('sheetMsg');
-    toast('Kehadiran direkod. Telegram gagal: '+tgRalat,'bad');
-  } else if(tgOk && !simpanOk){
-    getar(20);
-    tutupSheet('sheetMsg');
+  if(!TG.chatId && direkod){
+    getar([12,60,12]); tutupSheet('sheetMsg');
+    toast(simpan==='ok' ? 'Kehadiran direkod dalam laporan sekolah.' : 'Kehadiran disimpan dalam peranti. Akan disegerak apabila ada internet.','good');
+  } else if(tgOk && simpan==='ok'){
+    getar([12,60,12]); tutupSheet('sheetMsg');
+    toast('Berjaya! Dihantar ke Telegram dan direkod dalam laporan.','good');
+  } else if(tgOk && simpan==='tertangguh'){
+    getar([12,60,12]); tutupSheet('sheetMsg');
+    toast('Dihantar ke Telegram. Rekod laporan akan disegerak apabila talian stabil.','good');
+  } else if(direkod && !tgOk){
+    getar(20); tutupSheet('sheetMsg');
+    toast('Kehadiran direkod, tetapi Telegram gagal: '+tgRalat,'bad',{aksi:'Cuba lagi',fn:()=>{ isiSemak(); bukaSheet('sheetMsg'); }});
+  } else if(tgOk && !direkod){
+    getar(20); tutupSheet('sheetMsg');
     toast('Dihantar ke Telegram, tetapi rekod laporan gagal disimpan.','bad');
   } else {
-    toast('Gagal: '+tgRalat,'bad');
+    toast('Gagal menghantar: '+(tgRalat||'rekod tidak dapat disimpan')+'. Semak internet dan cuba lagi.','bad');
   }
+  kemasRingkas();
 });
 
 window.EZ.adaKuasaAdmin=()=>PERANAN==='admin'||PERANAN==='pemilik';
@@ -1961,7 +2530,7 @@ A.getRedirectResult(auth)
 A.onAuthStateChanged(auth, async u=>{
   if(!u){
     window.EZ.muatKelas({}); sekolahSaya=[]; sidKini=''; peranan='guru'; window.__emelKini=''; lukisDiag();
-    window.EZ.tutup(); btn.disabled=false;
+    window.EZ.tutupSemua(); window.EZ.tutup(); btn.disabled=false;
     window.EZ.tunjukPengguna(null); window.EZ.setSekolah(null); window.EZ.setPeranan('guru',0);
     return;
   }
@@ -1991,7 +2560,7 @@ A.onAuthStateChanged(auth, async u=>{
       window.EZ.buka(); err.textContent='';
       window.EZ.setPeranan('pemilik',0);
       window.EZ.setSekolah(null);
-      $('sheetPemilik').classList.add('open');
+      window.EZ.bukaSheet('sheetPemilik');
       window.EZ.toast('Belum ada sekolah. Daftarkan sekolah pertama.');
       return;
     }
@@ -2068,7 +2637,7 @@ async function muatPengguna(){
 }
 window.EZfs={
   async buangPengguna(emel){
-    if(!confirm('Buang '+emel+' daripada sekolah ini?')) return;
+    if(!await window.EZ.sahkan('Buang '+emel+' daripada sekolah ini? Dia tidak boleh log masuk lagi.',{tajuk:'Buang pengguna',ok:'Buang',bahaya:true})) return;
     try{
       await F.deleteDoc(F.doc(fs,'pengguna',emel));
       window.EZ.toast('Pengguna dibuang.','good'); muatPengguna();
@@ -2129,7 +2698,7 @@ async function muatJemputan(){
   }catch(e){ /* senyap: bukan kritikal */ }
 }
 async function batalJemputan(kod){
-  if(!confirm('Batalkan pautan '+kod+'? Sesiapa yang belum guna tidak boleh sertai lagi.')) return;
+  if(!await window.EZ.sahkan('Batalkan pautan '+kod+'? Sesiapa yang belum guna tidak boleh sertai lagi.',{tajuk:'Batal pautan',ok:'Batalkan pautan',bahaya:true})) return;
   try{
     await F.deleteDoc(F.doc(fs,'jemputan',kod));
     window.EZ.toast('Pautan dibatalkan.','good'); muatJemputan();
@@ -2155,7 +2724,7 @@ async function cubaSertai(u){
       if(sd.exists()) namaSekolah=sd.data().nama||j.sid;
     }catch{}
 
-    if(!confirm('Sertai '+namaSekolah+' sebagai '+(j.peranan==='admin'?'Admin':'Guru')+'?\n\nAkaun: '+u.email))
+    if(!await window.EZ.sahkan('Anda dijemput menyertai '+namaSekolah+' sebagai '+(j.peranan==='admin'?'Admin':'Guru')+'.\n\nAkaun: '+u.email,{tajuk:'Sertai sekolah',ok:'Sertai'}))
       return false;
 
     await F.setDoc(F.doc(fs,'pengguna',(u.email||'').toLowerCase()),{
@@ -2196,7 +2765,7 @@ $('btnSimpanKelas').addEventListener('click',async ()=>{
   const ids=[...new Set([...old.keys(),...next.keys()])].filter(id=>!same(old.get(id),next.get(id)));
   if(!ids.length){loadEditor(true);return window.EZ.toast('Tiada perubahan.')}
   const removed=[...old].filter(([id])=>!next.has(id)).map(([,v])=>v.nama);
-  if(!confirm('Simpan '+next.size+' kelas dan '+Object.values(after).reduce((n,v)=>n+v.length,0)+' murid?'+(removed.length?'\nKelas dikeluarkan: '+removed.join(', '):'')+(absen.size?'\nTanda tidak hadir yang belum dihantar akan dikosongkan.':'')))return;
+  if(!await window.EZ.sahkan('Simpan '+next.size+' kelas dan '+Object.values(after).reduce((n,v)=>n+v.length,0)+' murid?'+(removed.length?'\n\nKelas dikeluarkan: '+removed.join(', '):'')+(absen.size?'\n\nTanda tidak hadir yang belum dihantar akan dikosongkan.':''),{tajuk:'Simpan perubahan',ok:'Simpan'}))return;
   const pane=$('p2'), b=$('btnSimpanKelas');pane.inert=true;b.textContent='Menyimpan…';
   try{
     const col=F.collection(fs,'sekolah',sid,'kelas');
@@ -2496,7 +3065,17 @@ $('btnLaporTg').addEventListener('click',async e=>{
   b.disabled=false;
 });
 
-window.EZfs = Object.assign(window.EZfs||{}, {simpanRekod, muatLaporan, hidupkanTolak, matikanTolak, ujiTolak, diagnosisTolak});
+async function ambilRekod(tarikh,kelas){
+  if(!sidKini||!tarikh||!kelas) return null;
+  try{
+    const d=await F.getDoc(F.doc(fs,'sekolah',sidKini,'rekod',idRekod(tarikh,kelas)));
+    if(!d.exists()) return null;
+    const v=d.data();
+    return {...v, masaMs:v.masa?.toMillis?.()||null};
+  }catch{ return null; }
+}
+
+window.EZfs = Object.assign(window.EZfs||{}, {simpanRekod, ambilRekod, muatLaporan, hidupkanTolak, matikanTolak, ujiTolak, diagnosisTolak});
 
 $('btnSimpanJam').addEventListener('click',async e=>{
   const b=e.target; b.disabled=true; b.textContent='Menyimpan…';
@@ -2531,34 +3110,44 @@ async function muatSemuaSekolah(){
 $('btnMuatSekolah').addEventListener('click',muatSemuaSekolah);
 
 async function uruskanSekolah(sk){
-  const pilih=prompt(
-    `${sk.nama} (${sk.id})\n\n`+
-    `1 = Buka sekolah ini\n`+
-    `2 = ${sk.aktif?'Nyahaktifkan':'Aktifkan semula'}\n`+
-    `3 = Tukar tarikh tamat langganan\n`+
-    `4 = Tambah admin\n\nTaip nombor pilihan:`, '1');
+  const t=sk.tamat?new Date(sk.tamat):null;
+  const p2=n=>String(n).padStart(2,'0');
+  const pilih=await window.EZ.dialog({
+    tajuk:sk.nama,
+    teks:sk.id+' · '+(sk.bilKelas??'?')+' kelas · '+(sk.aktif?'aktif':'dinyahaktifkan')+
+      '\nLangganan: '+(t?'hingga '+p2(t.getDate())+'/'+p2(t.getMonth()+1)+'/'+t.getFullYear():'tanpa had'),
+    butang:[
+      {label:'Buka sekolah ini', nilai:'1', jenis:'utama'},
+      {label:'Tukar tarikh tamat langganan', nilai:'3'},
+      {label:'Tambah admin', nilai:'4'},
+      {label:sk.aktif?'Nyahaktifkan sekolah':'Aktifkan semula sekolah', nilai:'2', jenis:sk.aktif?'bahaya':''}
+    ]
+  });
   if(!pilih) return;
   try{
     if(pilih==='1'){
-      document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));
+      window.EZ.tutupSemua();
       await tukarSekolah(sk.id);
     }
     else if(pilih==='2'){
+      if(sk.aktif && !await window.EZ.sahkan('Nyahaktifkan '+sk.nama+'? Guru sekolah ini tidak boleh menghantar laporan.',{tajuk:'Nyahaktifkan',ok:'Nyahaktifkan',bahaya:true})) return;
       await F.setDoc(F.doc(fs,'sekolah',sk.id),{aktif:!sk.aktif},{merge:true});
       window.EZ.toast('Status sekolah dikemas kini.','good'); muatSemuaSekolah();
       if(sk.id===sidKini) tukarSekolah(sidKini);
     }
     else if(pilih==='3'){
-      const t=prompt('Tarikh tamat baharu (YYYY-MM-DD). Kosongkan untuk tanpa had:', '');
-      if(t===null) return;
+      const asal=t?t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate()):'';
+      const v=await window.EZ.minta('Tarikh tamat langganan','Kosongkan untuk langganan tanpa had.',{type:'date',value:asal});
+      if(v===null) return;
       await F.setDoc(F.doc(fs,'sekolah',sk.id),
-        {tamat:t?F.Timestamp.fromDate(new Date(t+'T23:59:59')):null},{merge:true});
+        {tamat:v?F.Timestamp.fromDate(new Date(v+'T23:59:59')):null},{merge:true});
       window.EZ.toast('Langganan dikemas kini.','good'); muatSemuaSekolah();
       if(sk.id===sidKini) tukarSekolah(sidKini);
     }
     else if(pilih==='4'){
-      const emel=(prompt('Emel Google admin baharu:')||'').trim().toLowerCase();
+      const emel=((await window.EZ.minta('Tambah admin','Emel Google admin baharu untuk '+sk.nama+':',{type:'email',placeholder:'gurubesar@moe-dl.edu.my',inputMode:'email'},'Tambah admin'))||'').trim().toLowerCase();
       if(!emel) return;
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emel)) return window.EZ.toast('Emel tidak sah.','bad');
       await F.setDoc(F.doc(fs,'pengguna',emel),
         {emel, sid:sk.id, peranan:'admin', ditambah:F.serverTimestamp(), oleh:emelSaya()});
       window.EZ.toast(emel+' dilantik sebagai admin '+sk.nama+'.','good');
@@ -2595,8 +3184,8 @@ $('btnCiptaSekolah').addEventListener('click',async e=>{
 
 /* ── log masuk / keluar ─────────────────────────────────────── */
 $('btnKeluar').addEventListener('click',async()=>{
-  if(!confirm('Log keluar dari '+CONFIG.JENAMA+'?')) return;
-  document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));
+  if(!await window.EZ.sahkan('Log keluar dari '+CONFIG.JENAMA+'?',{tajuk:'Log keluar',ok:'Log keluar',bahaya:true})) return;
+  window.EZ.tutupSemua();
   await A.signOut(auth);
 });
 
