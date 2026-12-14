@@ -634,7 +634,7 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
 
     <div class="tabs">
       <button class="tab on" data-pane="p1">Telegram</button>
-      <button class="tab" data-pane="p2">Murid</button>
+      <button class="tab" data-pane="p2">Murid &amp; kelas</button>
       <button class="tab" data-pane="p3">Guru</button>
     </div>
 
@@ -682,16 +682,39 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
     </div>
 
     <div class="pane" id="p2">
-      <button class="kedua" id="btnImport" style="margin-top:0">Import fail Excel senarai murid</button>
-      <input type="file" id="fileXls" accept=".xlsx,.xls" hidden>
-      <div class="field" style="margin-top:14px"><label for="namaKelas">Nama kelas</label>
-        <input type="text" id="namaKelas" placeholder="5 ILTIZAM"></div>
-      <div class="field"><label for="senarai">Senarai murid, satu nama satu baris</label>
-        <textarea id="senarai" spellcheck="false" placeholder="L|Ahmad Danial&#10;P|Nur Aisyah"></textarea>
-        <p class="hint">Mula setiap baris dengan <b>L</b> atau <b>P</b>, diikuti <b>|</b> dan nama.</p></div>
-      <button class="kedua" id="btnApply">Guna senarai ini buat sementara</button>
-      <button class="utama" id="btnSimpanKelas">Simpan semua kelas ke Firebase</button>
-      <p class="hint">Simpan akan menggantikan keseluruhan senarai kelas sekolah ini.</p>
+<style>
+#p2 .flexK{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#p2 .mini{background:var(--kertas);border:1px solid var(--garis);border-radius:11px;padding:9px 11px;font-weight:600;font-size:13px;min-height:40px}
+#p2 .danger{color:#db5151}
+#p2 .rowK{border-bottom:1px solid var(--garis);padding:10px 0}
+#p2 .rowK strong{flex:1;min-width:100px;font-size:14px;overflow-wrap:anywhere}
+#p2 select{appearance:auto;padding-right:5px}
+#p2 summary{font-size:14px;font-weight:700;cursor:pointer;padding:12px 0}
+#p2 .cardK{background:var(--kertas);padding:13px;border-radius:15px;margin:10px 0}
+#p2 .footK{position:sticky;bottom:0;background:var(--kad);padding:8px 0;border-top:1px solid var(--garis)}
+#p2 .footK button{margin:0;flex:1}
+#p2 button:disabled{opacity:.5}
+#p2 .hint{overflow-wrap:anywhere;margin:6px 0}
+</style>
+<div class="field"><label for="pilihK">Kelas</label><select id="pilihK"></select></div>
+<p class="hint" id="kiraanK"></p>
+<details id="urusK"><summary>Tetapan kelas</summary>
+<div class="flexK"><button class="mini" id="baruK">+ Tambah kelas</button><button class="mini" id="ubahK">Tukar nama</button><button class="mini danger" id="padamK">Padam kelas</button></div>
+<div class="cardK field" id="borangK" hidden><label for="namaKelas">Nama penuh kelas</label><input id="namaKelas" type="text" maxlength="80" placeholder="Contoh 5 INSPIRASI">
+<div class="flexK"><button class="kedua" id="okK">Tambah</button><button class="mini" id="batalK">Batal</button></div></div>
+<p class="hint">Hanya kelas kosong boleh dipadam. Rekod kehadiran lama kekal di bawah nama kelas asal.</p></details>
+<button class="utama" id="baruM" style="margin:6px 0 12px">+ Tambah murid</button>
+<div class="cardK field" id="borangM" hidden>
+<label for="namaM">Nama penuh murid</label><input type="text" id="namaM" maxlength="180" autocomplete="off">
+<div class="flexK" style="margin-top:10px"><div style="flex:1"><label for="jantinaM">Jantina</label><select id="jantinaM"><option value="">Pilih</option><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>
+<div style="flex:1.6;min-width:120px"><label for="destM">Kelas tujuan</label><select id="destM"></select></div></div>
+<button class="utama" id="okM"></button><button class="kedua" id="batalM">Batal</button></div>
+<input id="cariM" type="text" placeholder="Cari nama dalam kelas" aria-label="Cari nama dalam kelas">
+<div id="barisM"></div>
+<details id="bulkK"><summary>Edit senarai kelas secara pukal</summary><p class="hint">Satu nama setiap baris. Gunakan L|Ahmad atau P|Aisyah.</p><textarea id="bulkNames" aria-label="Senarai kelas"></textarea><button id="applyBulk" class="kedua">Kemas kini draf kelas</button></details>
+<details><summary>Import Excel seluruh sekolah</summary><p class="hint">Import menggantikan semua kelas dalam draf. Sertakan setiap kelas dalam fail.</p>
+<button class="kedua" id="btnImport">Pilih fail Excel</button><input type="file" id="fileXls" accept=".xlsx,.xls" hidden></details>
+<div class="footK"><p class="hint" role="status" id="statusK"></p><div class="flexK"><button class="mini" style="flex:0 0 auto" id="resetK">Batal draf</button><button class="utama" id="btnSimpanKelas">Simpan perubahan</button></div></div>
     </div>
 
     <div class="pane" id="p3">
@@ -869,7 +892,7 @@ window.EZ={
     DB=obj||{};
     const keys=Object.keys(DB).sort((a,b)=>a.localeCompare(b,'ms',{numeric:true}));
     if(!keys.includes(kelasKini)) kelasKini=keys[0]||'';
-    absen.clear(); drawKelas(); loadEditor(); render();
+    absen.clear(); drawKelas(); loadEditor(true); render();
   },
   muatTelegram(t){
     TG={botToken:t?.botToken||'',chatId:t?.chatId||'',mono:!!t?.mono};
@@ -969,10 +992,111 @@ function drawKelas(){
   }
   s.value=kelasKini;
 }
-function loadEditor(){
-  $('namaKelas').value=kelasKini;
-  $('senarai').value=(DB[kelasKini]||[]).join('\n');
+let draftK={}, activeK='', editM=-1, renameK=false, dirtyK=false;
+const tidyK=s=>s.trim().replace(/\s+/g,' ');
+const keyK=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,120)||'kelas';
+const keysK=()=>Object.keys(draftK).sort((a,b)=>a.localeCompare(b,'ms',{numeric:true}));
+function loadEditor(force=false){
+  if(dirtyK&&!force)return;
+  draftK=JSON.parse(JSON.stringify(DB)); dirtyK=false;
+  activeK=kelasKini; paintK();
 }
+function closeK(){
+  $('borangK').hidden=$('borangM').hidden=true;
+  $('baruM').hidden=false;
+}
+function paintK(msg=''){
+  closeK();
+  const keys=keysK();
+  if(!keys.includes(activeK)) activeK=keys[0]||'';
+  for(const id of ['pilihK','destM']){
+    $(id).replaceChildren(...keys.map(k=>new Option(k,k)));
+    $(id).value=activeK;
+  }
+  $('urusK').open=!activeK;
+  for(const id of ['ubahK','padamK','baruM','cariM','pilihK']) $(id).disabled=!activeK;
+  const list=parse(draftK[activeK]), l=list.filter(m=>m.j==='L').length;
+  $('bulkK').hidden=!activeK;$('bulkK').open=false;
+  $('bulkNames').value=list.map(m=>m.j+'|'+m.n).join('\n');
+  $('kiraanK').textContent=activeK?list.length+' murid  ·  '+l+' lelaki  ·  '+(list.length-l)+' perempuan':'Tambah kelas untuk bermula.';
+  $('cariM').value=''; rowsK();
+  $('statusK').textContent=(dirtyK?'Draf belum disimpan  ·  ':'')+keys.length+' kelas  ·  '+keys.reduce((n,k)=>n+draftK[k].length,0)+' murid';
+  $('btnSimpanKelas').disabled=$('resetK').disabled=!dirtyK;
+  if(msg)toast(msg,'good');
+}
+function changeK(k,msg){activeK=k;dirtyK=true;paintK(msg)}
+function rowsK(){
+  const box=$('barisM'), q=$('cariM').value.trim().toLowerCase();
+  box.replaceChildren();
+  (draftK[activeK]||[]).forEach((raw,i)=>{
+    const m=parse([raw])[0]; if(!m||!m.n.toLowerCase().includes(q))return;
+    const row=document.createElement('div');row.className='flexK rowK';
+    const title=document.createElement('strong');title.textContent=m.n;
+    const sex=document.createElement('small');sex.textContent=m.j; row.append(sex,title);
+    for(const del of [false,true]){
+      const b=document.createElement('button');b.className='mini'+(del?' danger':'');
+      b.textContent=del?'Buang':'Edit / Pindah';
+      b.onclick=()=>{
+        if(!del)return formM(i,m);
+        if(confirm('Buang '+m.n+' daripada '+activeK+'?')){
+          draftK[activeK].splice(i,1);changeK(activeK,'Murid dikeluarkan daripada draf.');
+        }
+      };row.append(b);
+    }
+    box.append(row);
+  });
+  if(!box.childElementCount&&activeK)box.textContent=q?'Tiada padanan.':'Belum ada murid.';
+}
+$('applyBulk').onclick=()=>{
+  const lines=$('bulkNames').value.split('\n').map(tidyK).filter(Boolean);
+  if(!lines.length||lines.some(v=>!/^[LP]\|\s*\S/i.test(v)))return toast('Gunakan format L|Nama atau P|Nama.','bad');
+  if(confirm('Gantikan senarai '+activeK+' dengan '+lines.length+' murid?')){
+    draftK[activeK]=parse(lines).map(m=>m.j+'|'+m.n);changeK(activeK,'Draf kelas dikemas kini.');
+  }
+};
+$('cariM').oninput=rowsK;
+$('pilihK').onchange=e=>{activeK=e.target.value;paintK()};
+$('resetK').onclick=()=>{if(confirm('Batalkan semua perubahan yang belum disimpan?'))loadEditor(true)};
+$('batalK').onclick=$('batalM').onclick=closeK;
+for(const id of ['baruK','ubahK']) $(id).onclick=()=>{
+  closeK();renameK=id==='ubahK';$('borangK').hidden=false;
+  $('okK').textContent=renameK?'Tukar nama kelas':'Tambah kelas';
+  $('namaKelas').value=renameK?activeK:'';$('namaKelas').focus();
+};
+$('okK').onclick=()=>{
+  const k=tidyK($('namaKelas').value).toUpperCase();
+  if(!/[A-Z0-9]/.test(k))return toast('Masukkan nama kelas.','bad');
+  if(keysK().some(x=>(!renameK||x!==activeK)&&keyK(x)===keyK(k)))return toast('Nama kelas sudah digunakan.','bad');
+  if(renameK&&k===activeK)return closeK();
+  draftK[k]=renameK?draftK[activeK]:[];
+  if(renameK)delete draftK[activeK];
+  changeK(k,renameK?'Nama kelas ditukar.':'Kelas ditambah.');
+};
+$('padamK').onclick=()=>{
+  if(draftK[activeK].length)return toast('Pindahkan atau buang murid dahulu.','bad');
+  if(confirm('Padam kelas kosong '+activeK+'?')){delete draftK[activeK];changeK('','Kelas dipadam daripada draf.')}
+};
+function formM(i,m){
+  closeK();editM=i;$('borangM').hidden=false;$('baruM').hidden=true;
+  $('namaM').value=m?.n||'';$('jantinaM').value=m?.j||'';$('destM').value=activeK;
+  $('okM').textContent=m?'Kemas kini murid':'Tambah ke kelas';
+  $('borangM').scrollIntoView({block:'center'});$('namaM').focus();
+}
+$('baruM').onclick=()=>formM(-1);
+$('destM').onchange=()=>{if(editM>=0)$('okM').textContent=$('destM').value===activeK?'Kemas kini murid':'Pindah murid'};
+$('okM').onclick=()=>{
+  const n=tidyK($('namaM').value),j=$('jantinaM').value,k=$('destM').value;
+  if(!n||!j||!k)return toast('Lengkapkan nama, jantina dan kelas.','bad');
+  if(draftK[k].some((s,i)=>(activeK!==k||i!==editM)&&tidyK(parse([s])[0]?.n||'').toLowerCase()===n.toLowerCase()))
+    return toast('Nama ini sudah ada dalam kelas tersebut.','bad');
+  const move=editM>=0&&activeK!==k;
+  if(move&&!confirm('Pindah '+n+' dari '+activeK+' ke '+k+'?'))return;
+  if(editM>=0)draftK[activeK].splice(editM,1);
+  draftK[k].push(j+'|'+n);draftK[k].sort((a,b)=>a.slice(2).localeCompare(b.slice(2),'ms'));
+  changeK(k,move?'Murid dipindahkan ke '+k+'.':'Senarai dikemas kini.');
+};
+window.addEventListener('beforeunload',e=>{if(dirtyK){e.preventDefault();e.returnValue=''}});
+
 
 const IKON_X='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>';
 
@@ -1221,23 +1345,13 @@ $('sId').addEventListener('input',e=>{
   $('pautanContoh').textContent='?s='+(e.target.value||'<id>');
 });
 
-$('btnApply').addEventListener('click',()=>{
-  const nama=$('namaKelas').value.trim();
-  const baris=$('senarai').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  if(!nama) return toast('Isi nama kelas dahulu.','bad');
-  if(!baris.length) return toast('Senarai murid kosong.','bad');
-  if(nama!==kelasKini) delete DB[kelasKini];
-  DB[nama]=baris; kelasKini=nama; absen.clear();
-  drawKelas(); render();
-  toast(`${baris.length} murid dimuatkan. Tekan Simpan untuk kekalkan.`,'good');
-});
-
 $('btnImport').addEventListener('click',()=>{
   if(typeof XLSX==='undefined') return toast('Pustaka Excel tidak dimuatkan. Sambung internet.','bad');
   $('fileXls').click();
 });
 $('fileXls').addEventListener('change',async e=>{
   const f=e.target.files[0]; if(!f) return;
+  const importBase=DB;
   try{
     const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
     const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
@@ -1286,10 +1400,8 @@ $('fileXls').addEventListener('change',async e=>{
     if(!keys.length) throw new Error('Tiada nama murid dijumpai.');
     keys.forEach(k=>bank[k].sort((a,b)=>a.slice(2).localeCompare(b.slice(2),'ms')));
 
-    DB=bank; kelasKini=keys[0]; absen.clear();
-    drawKelas(); loadEditor(); render();
-    const jum=Object.values(bank).reduce((n,a)=>n+a.length,0);
-    toast(`${keys.length} kelas, ${jum} murid${langkau?` (${langkau} dilangkau)`:''}. Tekan Simpan ke Firebase.`,'good');
+    if(importBase!==DB||$('p2').inert)return toast('Sila pilih fail semula.','bad');
+    if(confirm('Gantikan seluruh draf dengan '+keys.length+' kelas dan '+Object.values(bank).flat().length+' murid? '+langkau+' dilangkau.')){draftK=bank;changeK(keys[0],'Import dalam draf. Semak sebelum simpan.')}
   }catch(err){ toast('Gagal baca fail: '+err.message,'bad'); }
   e.target.value='';
 });
@@ -1848,7 +1960,7 @@ A.getRedirectResult(auth)
 /* ── kitaran log masuk ──────────────────────────────────────── */
 A.onAuthStateChanged(auth, async u=>{
   if(!u){
-    sekolahSaya=[]; sidKini=''; peranan='guru'; window.__emelKini=''; lukisDiag();
+    window.EZ.muatKelas({}); sekolahSaya=[]; sidKini=''; peranan='guru'; window.__emelKini=''; lukisDiag();
     window.EZ.tutup(); btn.disabled=false;
     window.EZ.tunjukPengguna(null); window.EZ.setSekolah(null); window.EZ.setPeranan('guru',0);
     return;
@@ -1900,6 +2012,7 @@ A.onAuthStateChanged(auth, async u=>{
 
 /* ── tukar sekolah ──────────────────────────────────────────── */
 async function tukarSekolah(sid){
+  if(sidKini!==sid){readyK="";window.EZ.muatKelas({})}
   sidKini=sid;
   const ahli=sekolahSaya.find(s=>s.id===sid);
   peranan = isPemilik() ? 'pemilik' : (ahli?.peranan||'guru');
@@ -1922,12 +2035,15 @@ async function tukarSekolah(sid){
   semakTolakSediaAda();
 }
 
+let readyK="";
 async function muatData(){
+  const sid=sidKini;readyK="";
   try{
     const snap=await F.getDocs(F.collection(fs,'sekolah',sidKini,'kelas'));
     const obj={};
     snap.forEach(d=>{ const v=d.data(); if(v?.nama&&Array.isArray(v.murid)) obj[v.nama]=v.murid; });
-    window.EZ.muatKelas(obj);
+    if(sid!==sidKini)return;
+    readyK=sid;window.EZ.muatKelas(obj);
     if(!snap.size) window.EZ.toast('Senarai kelas sekolah ini masih kosong.');
   }catch(e){ window.EZ.toast('Gagal muat senarai kelas: '+ringkas(e),'bad'); }
   try{
@@ -2068,36 +2184,44 @@ $('btnSimpanTg').addEventListener('click',async e=>{
   b.disabled=false; b.textContent='Simpan ke Firebase';
 });
 
-$('btnSimpanKelas').addEventListener('click',async e=>{
-  const DB=window.EZ.ambilDB();
-  const keys=Object.keys(DB);
-  if(!sidKini) return window.EZ.toast('Pilih sekolah dahulu.','bad');
-  if(!keys.length) return window.EZ.toast('Tiada kelas untuk disimpan.','bad');
-  if(!confirm(`Simpan ${keys.length} kelas untuk sekolah ini? Senarai sedia ada akan diganti.`)) return;
-  const b=e.target; b.disabled=true; b.textContent='Menyimpan…';
+$('btnSimpanKelas').addEventListener('click',async ()=>{
+  const sid=sidKini;
+  if(!sid||sid!==readyK||!['admin','pemilik'].includes(peranan)||!dirtyK)return window.EZ.toast('Muat semula senarai sekolah dahulu.','bad');
+  if(!$('borangM').hidden||!$('borangK').hidden)return window.EZ.toast('Lengkapkan atau batalkan borang dahulu.','bad');
+  const before=window.EZ.ambilDB(), after=JSON.parse(JSON.stringify(draftK));
+  const makeMap=obj=>new Map(Object.entries(obj).map(([nama,murid])=>[slug(nama),{nama,murid}]));
+  const old=makeMap(before), next=makeMap(after);
+  if(next.size!==Object.keys(after).length||old.size!==Object.keys(before).length)return window.EZ.toast('Nama kelas bertindih. Semak semula.','bad');
+  const same=(a,b)=>a?.nama===b?.nama&&JSON.stringify(a?.murid)===JSON.stringify(b?.murid);
+  const ids=[...new Set([...old.keys(),...next.keys()])].filter(id=>!same(old.get(id),next.get(id)));
+  if(!ids.length){loadEditor(true);return window.EZ.toast('Tiada perubahan.')}
+  const removed=[...old].filter(([id])=>!next.has(id)).map(([,v])=>v.nama);
+  if(!confirm('Simpan '+next.size+' kelas dan '+Object.values(after).reduce((n,v)=>n+v.length,0)+' murid?'+(removed.length?'\nKelas dikeluarkan: '+removed.join(', '):'')+(absen.size?'\nTanda tidak hadir yang belum dihantar akan dikosongkan.':'')))return;
+  const pane=$('p2'), b=$('btnSimpanKelas');pane.inert=true;b.textContent='Menyimpan…';
   try{
-    const rujuk=F.collection(fs,'sekolah',sidKini,'kelas');
-    const sedia=await F.getDocs(rujuk);
-    const baru=new Set(keys.map(slug));
-    let batch=F.writeBatch(fs), n=0;
-    const komit=async()=>{ if(n){ await batch.commit(); batch=F.writeBatch(fs); n=0; } };
-    for(const k of keys){
-      batch.set(F.doc(rujuk,slug(k)),{
-        nama:k, murid:DB[k], bil:DB[k].length,
-        dikemas:F.serverTimestamp(), oleh:emelSaya()
+    const col=F.collection(fs,'sekolah',sid,'kelas');
+    const conflict=()=>{throw new Error('Senarai berubah. Muat semula sebelum menyimpan.')};
+    const snap=await F.getDocsFromServer(col);
+    if(snap.size!==old.size)conflict();
+    snap.forEach(d=>{if(!old.has(d.id)||!same(d.data(),old.get(d.id)))conflict()});
+    await F.runTransaction(fs,async tx=>{
+      const refs=ids.map(id=>F.doc(col,id));
+      const docs=await Promise.all(refs.map(ref=>tx.get(ref)));
+      if(sidKini!==sid)conflict();
+      docs.forEach((d,i)=>{
+        const id=ids[i], v=next.get(id);
+        if(!same(d.data(),old.get(id)))conflict();
+        if(v)tx.set(refs[i],{...v,bil:v.murid.length,dikemas:F.serverTimestamp(),oleh:emelSaya()},{merge:true});
+        else tx.delete(refs[i]);
       });
-      if(++n>=400) await komit();
-    }
-    sedia.forEach(d=>{ if(!baru.has(d.id)){ batch.delete(d.ref); n++; } });
-    await komit();
-    await F.setDoc(F.doc(fs,'sekolah',sidKini),{bilKelas:keys.length},{merge:true}).catch(()=>{});
-    window.EZ.toast(`${keys.length} kelas disimpan.`,'good');
-  }catch(e2){ window.EZ.toast('Gagal simpan: '+ringkas(e2),'bad'); }
-  b.disabled=false; b.textContent='Simpan semua kelas ke Firebase';
+    });
+    if(sid!==sidKini)return;
+    window.EZ.muatKelas(after);
+    window.EZ.toast('Perubahan disimpan.','good');
+    if(old.size!==next.size)await F.setDoc(F.doc(fs,'sekolah',sid),{bilKelas:next.size},{merge:true}).catch(()=>window.EZ.toast('Senarai disimpan tetapi bilangan kelas gagal dikemas kini.','bad'));
+  }catch(err){window.EZ.toast('Gagal simpan: '+err.message,'bad')}
+  finally{pane.inert=false;b.textContent='Simpan perubahan'}
 });
-
-
-
 /* ── notifikasi tolak (FCM) ─────────────────────────────────── */
 let M=null;
 async function muatMessaging(){
@@ -2500,3 +2624,4 @@ window.addEventListener('error',e=>{
 </script>
 </body>
 </html>
+
