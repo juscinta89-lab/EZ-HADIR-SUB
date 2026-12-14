@@ -111,7 +111,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}
   position:relative
 }
 /* iOS: rangka diikat pada keempat-empat tepi skrin */
-html.ios .app{position:fixed;top:0;right:0;bottom:0;left:0;height:auto;max-height:none}
+html.ios .app{position:fixed;top:0;right:0;bottom:0;left:0;height:auto;max-height:none;background:var(--kertas)}
+html.ios-pwa .app,html.ios-pwa .sheet,html.ios-pwa .gate{top:0;bottom:auto;height:var(--layar-h,100%);max-height:none}
+html.ios-pwa .sheet-in{max-height:calc(var(--layar-h,100dvh) * .92)}
 .tetap{position:relative;z-index:2}
 .tetap{flex:none;background:var(--kertas);flex-shrink:0}
 .skrol{
@@ -571,6 +573,7 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
 }
 .pratonton summary::-webkit-details-marker{display:none}
 .pratonton[open] summary{margin-bottom:6px}
+.bubble pre:not(.mono){font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.55}
 .utama.hijau{background:var(--hadir)}
 .utama svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
 .duo button.aktif{border-color:var(--biru);color:var(--biru)}
@@ -945,12 +948,20 @@ textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;m
 #p2 .rowK:last-child{border-bottom:0}
 #p2 .rowK strong{flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 #p2 .rowK .jn{width:24px;height:24px;font-size:10.5px}
-#p2 .rowK .mini{min-height:36px;padding:6px 10px;font-size:12.5px;flex:none}
+#p2 .rowK .mini{min-height:34px;padding:5px 10px;font-size:12.5px;flex:none;border-radius:9px}
+#p2 .rowK .mini.danger{background:var(--absen-l);border-color:transparent}
 #barisM{background:var(--kad);border:1px solid var(--garis);border-radius:13px;padding:2px 11px;margin-top:10px;font-size:13px;color:var(--muted)}
 #barisM:empty{display:none}
 #cariM{margin-top:4px;width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:var(--kertas);
   border:1.5px solid var(--garis);border-radius:12px;padding:11px 13px}
-#p2 .footK{bottom:calc(-1*(env(safe-area-inset-bottom) + 18px));padding-bottom:calc(env(safe-area-inset-bottom) + 14px);margin-top:12px}
+#sheet .sheet-in{padding-bottom:0}
+#sheet .pane{padding-bottom:calc(env(safe-area-inset-bottom) + 20px)}
+#sheet #p2{padding-bottom:0}
+#p2 .footK{bottom:0;margin:12px -14px 0;padding:10px 14px calc(env(safe-area-inset-bottom) + 12px);
+  box-shadow:0 -8px 16px -10px rgba(6,14,25,.25);z-index:2}
+#p2 .footK .hint{margin:0 0 8px}
+#p2 .rowK strong{color:var(--ink)}
+#p2 .rowK .no{width:22px}
 #p2 select{appearance:auto;padding-right:5px}
 #p2 summary{font-size:14px;font-weight:700;cursor:pointer;padding:12px 0}
 #p2 .cardK{background:var(--kertas);padding:13px;border-radius:15px;margin:10px 0}
@@ -1131,9 +1142,10 @@ let DB={};                                    // { "5 ILTIZAM": ["L|Nama", ...] 
 let TG={botToken:'',chatId:'',mono:false};
 let kelasKini='', absen=new Set(), ADMIN=false, tapis='';
 let SEKOLAH=null, PERANAN='guru', LUPUT=false;
+let NAMA_GURU='';
 let diubah=false;            // guru sudah menanda sesuatu sejak kelas/tarikh dimuat
 let rekodKini=null;          // rekod yang sudah dihantar untuk kelas + tarikh ini
-const VERSI_APP='v2.0.1';
+const VERSI_APP='v2.0.2';
 const teksTarikh=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const paparTarikh=v=>{ const d=new Date(v+'T00:00:00'); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`; };
 const kunciIngat=()=>'ez_kelas_'+(SEKOLAH?.id||'');
@@ -1156,6 +1168,7 @@ window.EZ={
     if(!u){ $('who').hidden=true; return; }
     $('who').hidden=false;
     $('whoName').textContent=u.displayName||'Guru';
+    NAMA_GURU=u.displayName||'';
     $('whoMail').textContent=u.email||'';
     if(u.photoURL) $('whoPic').src=u.photoURL;
   },
@@ -1311,7 +1324,8 @@ function rowsK(){
     const m=parse([raw])[0]; if(!m||!m.n.toLowerCase().includes(q))return;
     const row=document.createElement('div');row.className='flexK rowK';
     const title=document.createElement('strong');title.textContent=m.n;
-    const sex=document.createElement('span');sex.className='jn';sex.textContent=m.j; row.append(sex,title);
+    const no=document.createElement('span');no.className='no';no.textContent=pad(i+1);
+    const sex=document.createElement('span');sex.className='jn';sex.textContent=m.j; row.append(no,sex,title);
     for(const del of [false,true]){
       const b=document.createElement('button');b.className='mini'+(del?' danger':'');
       b.textContent=del?'Buang':'Ubah';
@@ -1449,24 +1463,47 @@ function kira(){
   list.forEach((m,i)=>{ if(!absen.has(i)){ m.j==='L'?lh++:ph++; } });
   return {list,lj,pj,lh,ph,jumlah:list.length,hadir:lh+ph,tak:absen.size};
 }
-function buildMsg(){
+/* Mesej laporan harian.
+   gaya: 'teks' (pratonton/salin/monospace), 'html' (Telegram), 'wa' (WhatsApp) */
+const GARIS='━━━━━━━━━━━━━━━━━━';
+const elakHtml=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function tebal(t,gaya){
+  if(gaya==='html') return '<b>'+elakHtml(t)+'</b>';
+  if(gaya==='wa')   return '*'+t+'*';
+  return t;
+}
+function biasa(t,gaya){ return gaya==='html'?elakHtml(t):t; }
+function buildMsg(gaya='teks'){
   const k=kira();
   const d=$('tarikh').value?new Date($('tarikh').value+'T00:00:00'):new Date();
+  const hari=HARI[d.getDay()].charAt(0)+HARI[d.getDay()].slice(1).toLowerCase();
   const tarikh=`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
-  const nama=k.list.filter((_,i)=>absen.has(i)).map(m=>m.n);
-  let m='';
-  m+=`KELAS : ${kelasKini}\n`;
-  m+=`Tarikh :${tarikh}\n`;
-  m+=`Hari : ${HARI[d.getDay()]}\n`;
-  m+=`======================\n`;
-  m+=`BIL MURID           : ${k.jumlah} ORANG\n`;
-  m+=`LELAKI                 : ${pad(k.lh)}/${pad(k.lj)}\n`;
-  m+=`PEREMPUAN      : ${pad(k.ph)}/${pad(k.pj)}\n`;
-  m+=`JUMLAH HADIR : ${pad(k.hadir)}/${pad(k.jumlah)}\n\n`;
-  m+=`MURID TIDAK HADIR\n`;
-  m+=`*****************************\n`;
-  m+= nama.length?nama.map((s,i)=>`${i+1}. ${s}`).join('\n'):'TIADA — SEMUA HADIR';
-  return m;
+  const peratus=k.jumlah?(k.hadir/k.jumlah*100).toFixed(1).replace(/\.0$/,''):'0';
+  const tak=k.list.filter((_,i)=>absen.has(i));
+  const B=t=>tebal(t,gaya), N=t=>biasa(t,gaya);
+  const b=[];
+  b.push('📋 '+B('LAPORAN KEHADIRAN MURID'));
+  if(SEKOLAH?.nama) b.push('🏫 '+N(SEKOLAH.nama.toUpperCase()));
+  b.push(GARIS);
+  b.push('📚 Kelas : '+B(kelasKini));
+  b.push('📅 Tarikh : '+N(hari+', '+tarikh));
+  b.push(GARIS);
+  b.push('✅ Hadir : '+B(k.hadir+'/'+k.jumlah)+N(' ('+peratus+'%)'));
+  b.push('👦 Lelaki : '+N(k.lh+'/'+k.lj));
+  b.push('👧 Perempuan : '+N(k.ph+'/'+k.pj));
+  b.push('❌ Tidak hadir : '+B(String(k.tak))+N(' orang'));
+  b.push(GARIS);
+  if(tak.length){
+    b.push(B('MURID TIDAK HADIR'));
+    tak.forEach((m,i)=>b.push(N((i+1)+'. '+m.n+' ('+m.j+')')));
+  } else {
+    b.push('🎉 '+B('Semua murid hadir hari ini.'));
+  }
+  const t=new Date();
+  const masa=(t.getHours()%12||12)+':'+pad(t.getMinutes())+' '+(t.getHours()<12?'pagi':t.getHours()<14?'tengah hari':t.getHours()<19?'petang':'malam');
+  b.push('');
+  b.push(N('Dilapor'+(NAMA_GURU?' oleh '+NAMA_GURU:'')+' · '+masa));
+  return b.join('\n');
 }
 /* kemas kini nombor, jalur dan butang tanpa melukis semula senarai */
 function kemasRingkas(){
@@ -1585,8 +1622,24 @@ semakTalian();
   const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||
             (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(iOS){
-    document.documentElement.classList.add('ios');
-    document.documentElement.style.removeProperty('--app-h');
+    const akar=document.documentElement;
+    akar.classList.add('ios');
+    akar.style.removeProperty('--app-h');
+    /* PWA iPhone: kawasan paparan (fixed inset:0) dilaporkan lebih pendek
+       daripada skrin, meninggalkan jalur kosong di bawah. Guna tinggi
+       skrin fizikal sebagai ganti. */
+    const pwa = navigator.standalone===true || matchMedia('(display-mode: standalone)').matches;
+    if(pwa && /iPhone|iPod/.test(navigator.userAgent)){
+      akar.classList.add('ios-pwa');
+      const setL=()=>{
+        const tegak = innerHeight>=innerWidth;
+        const h = Math.max(tegak?screen.height:screen.width, innerHeight);
+        akar.style.setProperty('--layar-h', h+'px');
+      };
+      setL();
+      addEventListener('resize',setL);
+      addEventListener('orientationchange',()=>setTimeout(setL,300));
+    }
     return;
   }
   const set=()=>{
@@ -1839,6 +1892,7 @@ function isiSemak(){
   }
   $('hintTak').hidden=!k.tak;
   $('preview').textContent=buildMsg();
+  $('preview').classList.toggle('mono',!!TG.mono);
   const t=new Date(); $('stampTime').textContent=`${pad(t.getHours())}:${pad(t.getMinutes())}`;
 
   const adaTg=!!TG.chatId;
@@ -2069,22 +2123,27 @@ window.EZ.lukisLaporan=function(d){
   });
 };
 window.EZ.ringkasanTeks=function(d,tajuk){
-  let t='RINGKASAN KEHADIRAN\n';
-  t+=tajuk+'\n';
-  t+='======================\n';
-  t+='PERATUS KEHADIRAN : '+(d.jumlah?(d.hadir/d.jumlah*100).toFixed(1):'0.0')+'%\n';
-  t+='HARI DIREKOD      : '+d.bilHari+'\n';
-  t+='KETIDAKHADIRAN    : '+(d.jumlah-d.hadir)+'\n\n';
-  t+='MENGIKUT KELAS\n*****************************\n';
+  const pk=v=>(v.jumlah?(v.hadir/v.jumlah*100).toFixed(1):'0.0')+'%';
+  const b=[];
+  b.push('📊 RINGKASAN KEHADIRAN');
+  if(SEKOLAH?.nama) b.push('🏫 '+SEKOLAH.nama.toUpperCase());
+  b.push('🗓 '+tajuk);
+  b.push(GARIS);
+  b.push('✅ Peratus kehadiran : '+pk(d));
+  b.push('📅 Hari direkod : '+d.bilHari);
+  b.push('❌ Jumlah ketidakhadiran : '+(d.jumlah-d.hadir));
+  b.push(GARIS);
+  b.push('MENGIKUT KELAS');
   d.kelas.forEach(k=>{
-    const p=k.jumlah?(k.hadir/k.jumlah*100).toFixed(1):'0.0';
-    t+=k.nama+' — '+p+'%\n';
+    const p=k.jumlah?k.hadir/k.jumlah*100:0;
+    b.push((p>=95?'🟢':p>=90?'🟡':'🔴')+' '+k.nama+' — '+pk(k));
   });
   if(d.murid.length){
-    t+='\nPALING KERAP TIDAK HADIR\n*****************************\n';
-    d.murid.slice(0,5).forEach((m,i)=>{ t+=(i+1)+'. '+m.nama+' ('+m.kelas+') — '+m.kali+' hari\n'; });
+    b.push(GARIS);
+    b.push('PALING KERAP TIDAK HADIR');
+    d.murid.slice(0,5).forEach((m,i)=>b.push((i+1)+'. '+m.nama+' ('+m.kelas+') — '+m.kali+' hari'));
   }
-  return t;
+  return b.join('\n');
 };
 
 /* ── peringatan harian ──────────────────────────────────────── */
@@ -2280,11 +2339,10 @@ $('btnHantarTg').addEventListener('click',async()=>{
 
   let tgOk=false, tgRalat='';
   if(TG.chatId){
-    const teks=buildMsg();
     try{
       await tg('sendMessage', TG.mono
-        ? {chat_id:TG.chatId,text:'<pre>'+teks.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>',parse_mode:'HTML'}
-        : {chat_id:TG.chatId,text:teks});
+        ? {chat_id:TG.chatId,text:'<pre>'+elakHtml(buildMsg('teks'))+'</pre>',parse_mode:'HTML'}
+        : {chat_id:TG.chatId,text:buildMsg('html'),parse_mode:'HTML'});
       tgOk=true;
     }catch(err){ tgRalat=err.message||'gagal'; }
   }
@@ -2336,7 +2394,7 @@ async function salin(teks){
   }
 }
 $('btnCopy').addEventListener('click',async()=>{ await salin(buildMsg()); toast('Teks disalin.','good'); });
-$('btnWa').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(buildMsg()),'_blank'));
+$('btnWa').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(buildMsg('wa')),'_blank'));
 
 /* ── pemasangan PWA ─────────────────────────────────────────── */
 let promptPasang=null;
