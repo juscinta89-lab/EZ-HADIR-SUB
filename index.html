@@ -310,7 +310,7 @@ html.ios .app{position:fixed;inset:0;height:auto;max-height:none}
 /* ── bar bawah gelap ────────────────────────────────────────── */
 .bar{
   flex:none;position:relative;z-index:2;background:var(--chrome);
-  padding:var(--s3) var(--s4) calc(env(safe-area-inset-bottom) + var(--s3));
+  padding:var(--s3) var(--s4) calc(var(--sb,env(safe-area-inset-bottom)) + var(--s3));
   border-radius:var(--r-xl) var(--r-xl) 0 0
 }
 .bar-in{max-width:600px;margin:0 auto;display:flex}
@@ -337,7 +337,7 @@ html.ios .app{position:fixed;inset:0;height:auto;max-height:none}
 .sheet.open{visibility:visible;opacity:1}
 .sheet-in{
   background:var(--surface);width:100%;max-width:600px;border-radius:var(--r-xl) var(--r-xl) 0 0;
-  padding:6px var(--s4) calc(env(safe-area-inset-bottom) + var(--s5));
+  padding:6px var(--s4) calc(var(--sb,env(safe-area-inset-bottom)) + var(--s5));
   max-height:92%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   transform:translateY(32px);transition:transform var(--sederhana) var(--ease);box-shadow:var(--bayang-2)
 }
@@ -564,11 +564,11 @@ textarea{font-family:var(--mono)!important;font-size:13px!important;line-height:
 #p2 .rowK .mini.danger{background:var(--bad-soft);border-color:transparent}
 #cariM{margin-top:var(--s2)}
 #sheet .sheet-in{padding-bottom:0}
-#sheet .pane{padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+#sheet .pane{padding-bottom:calc(var(--sb,env(safe-area-inset-bottom)) + 24px)}
 #sheet #p2{padding-bottom:0}
 #p2 .footK{
   position:sticky;bottom:0;z-index:2;background:var(--surface);margin:var(--s3) calc(-1 * var(--s4)) 0;
-  padding:var(--s3) var(--s4) calc(env(safe-area-inset-bottom) + var(--s3));border-top:1px solid var(--line)
+  padding:var(--s3) var(--s4) calc(var(--sb,env(safe-area-inset-bottom)) + var(--s3));border-top:1px solid var(--line)
 }
 #p2 .footK .hint{margin:0 0 var(--s2)}
 #p2 .footK .flexK{flex-wrap:nowrap}
@@ -598,7 +598,7 @@ textarea{font-family:var(--mono)!important;font-size:13px!important;line-height:
 
 /* ── toast ──────────────────────────────────────────────────── */
 .toast{
-  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:130;
+  position:fixed;left:50%;bottom:calc(var(--sb,env(safe-area-inset-bottom)) + 96px);z-index:130;
   transform:translate(-50%,12px);background:var(--text);color:var(--surface);
   display:flex;align-items:center;gap:var(--s3);width:max-content;max-width:min(92vw,520px);
   padding:13px 18px;border-radius:var(--r);font-size:14.5px;font-weight:600;line-height:1.4;
@@ -1158,7 +1158,7 @@ let SEKOLAH=null, PERANAN='guru', LUPUT=false;
 let NAMA_GURU='';
 let diubah=false;            // guru sudah menanda sesuatu sejak kelas/tarikh dimuat
 let rekodKini=null;          // rekod yang sudah dihantar untuk kelas + tarikh ini
-const VERSI_APP='v3.0';
+const VERSI_APP='v3.0.1';
 const teksTarikh=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const paparTarikh=v=>{ const d=new Date(v+'T00:00:00'); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`; };
 const kunciIngat=()=>'ez_kelas_'+(SEKOLAH?.id||'');
@@ -1624,8 +1624,21 @@ semakTalian();
   const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||
             (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(iOS){
-    document.documentElement.classList.add('ios');
-    document.documentElement.style.removeProperty('--app-h');
+    const akar=document.documentElement;
+    akar.classList.add('ios');
+    akar.style.removeProperty('--app-h');
+    /* Jika iOS sudah mengecualikan kawasan penunjuk Utama daripada
+       paparan (paparan lebih pendek daripada skrin), jangan tambah
+       lagi ruang selamat bawah — elak ruang kosong berganda. */
+    const semak=()=>{
+      const tegak=innerHeight>=innerWidth;
+      const skrin=tegak?screen.height:screen.width;
+      if(skrin-innerHeight>=20) akar.style.setProperty('--sb','0px');
+      else akar.style.removeProperty('--sb');
+    };
+    semak();
+    addEventListener('resize',semak);
+    addEventListener('orientationchange',()=>setTimeout(semak,300));
     return;
   }
   const set=()=>{
